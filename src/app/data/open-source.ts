@@ -1,4 +1,4 @@
-// Dati raccolti dalle API pubbliche di GitHub e npm il 27/11/2026.
+// Dati raccolti dalle API pubbliche di GitHub e npm il 02/12/2026.
 // Per aggiornarli: npm run update-data (rigenera questo file).
 import type { NpmPackage, OpenSourceStats, Project } from './types';
 
@@ -9,7 +9,7 @@ export const PROJECTS: readonly Project[] = [
       'Angular structural directive for sharing data as local variable into html component template.',
     language: 'TypeScript',
     stars: 47,
-    monthlyDownloads: 78109,
+    monthlyDownloads: 72270,
     repoUrl: 'https://github.com/nigrosimone/ng-let',
     packageUrl: 'https://www.npmjs.com/package/ng-let',
   },
@@ -18,7 +18,7 @@ export const PROJECTS: readonly Project[] = [
     description: 'Cache for HTTP requests in Angular application.',
     language: 'TypeScript',
     stars: 54,
-    monthlyDownloads: 16575,
+    monthlyDownloads: 15435,
     repoUrl: 'https://github.com/nigrosimone/ng-http-caching',
     packageUrl: 'https://www.npmjs.com/package/ng-http-caching',
   },
@@ -27,8 +27,8 @@ export const PROJECTS: readonly Project[] = [
     description:
       'Fulmine.js ⚡ A blazing-fast Express.js compatible HTTP server on uWebSockets.js.',
     language: 'JavaScript',
-    stars: 34,
-    monthlyDownloads: 5042,
+    stars: 35,
+    monthlyDownloads: 4716,
     repoUrl: 'https://github.com/nigrosimone/fulmine.js',
     packageUrl: 'https://www.npmjs.com/package/fulmine.js',
   },
@@ -37,7 +37,7 @@ export const PROJECTS: readonly Project[] = [
     description: 'Angular pipe and directive for type casting template variables.',
     language: 'TypeScript',
     stars: 9,
-    monthlyDownloads: 4232,
+    monthlyDownloads: 4038,
     repoUrl: 'https://github.com/nigrosimone/ng-as',
     packageUrl: 'https://www.npmjs.com/package/ng-as',
   },
@@ -47,7 +47,7 @@ export const PROJECTS: readonly Project[] = [
       'Generic pipe for Angular application for use a component method into component template',
     language: 'TypeScript',
     stars: 21,
-    monthlyDownloads: 3682,
+    monthlyDownloads: 3341,
     repoUrl: 'https://github.com/nigrosimone/ng-generic-pipe',
     packageUrl: 'https://www.npmjs.com/package/ng-generic-pipe',
   },
@@ -56,7 +56,7 @@ export const PROJECTS: readonly Project[] = [
     description: 'Angular global trackBy property directive with strict type checking.',
     language: 'TypeScript',
     stars: 28,
-    monthlyDownloads: 1404,
+    monthlyDownloads: 1354,
     repoUrl: 'https://github.com/nigrosimone/ng-for-track-by-property',
     packageUrl: 'https://www.npmjs.com/package/ng-for-track-by-property',
   },
@@ -65,7 +65,7 @@ export const PROJECTS: readonly Project[] = [
     description: 'Simple state management in Angular with only Services and Signal.',
     language: 'TypeScript',
     stars: 46,
-    monthlyDownloads: 764,
+    monthlyDownloads: 662,
     repoUrl: 'https://github.com/nigrosimone/ng-simple-state',
     packageUrl: 'https://www.npmjs.com/package/ng-simple-state',
   },
@@ -74,7 +74,7 @@ export const PROJECTS: readonly Project[] = [
     description: 'Angular decorator for lock a function and user interface while a task running.',
     language: 'TypeScript',
     stars: 10,
-    monthlyDownloads: 228,
+    monthlyDownloads: 290,
     repoUrl: 'https://github.com/nigrosimone/ng-lock',
     packageUrl: 'https://www.npmjs.com/package/ng-lock',
   },
@@ -110,14 +110,14 @@ export const PACKAGES: readonly NpmPackage[] = [
     description:
       'Angular structural directive for sharing data as local variable into html component template.',
     version: '22.0.0',
-    monthlyDownloads: 78109,
+    monthlyDownloads: 72270,
     url: 'https://www.npmjs.com/package/ng-let',
   },
   {
     name: 'ng-http-caching',
     description: 'Cache for HTTP requests in Angular application.',
     version: '22.5.1',
-    monthlyDownloads: 16575,
+    monthlyDownloads: 15435,
     url: 'https://www.npmjs.com/package/ng-http-caching',
   },
   {
@@ -125,14 +125,14 @@ export const PACKAGES: readonly NpmPackage[] = [
     description:
       'Drop-in Express 5 replacement on uWebSockets.js, up to 17x faster. Same API, your middleware and framework keep working.',
     version: '5.34.4',
-    monthlyDownloads: 5042,
+    monthlyDownloads: 4716,
     url: 'https://www.npmjs.com/package/fulmine.js',
   },
   {
     name: 'ng-as',
     description: 'Angular pipe and directive for type casting template variables.',
     version: '22.1.0',
-    monthlyDownloads: 4232,
+    monthlyDownloads: 4038,
     url: 'https://www.npmjs.com/package/ng-as',
   },
   {
@@ -140,14 +140,14 @@ export const PACKAGES: readonly NpmPackage[] = [
     description:
       'Generic pipe for Angular application for use a component method into component template.',
     version: '22.0.0',
-    monthlyDownloads: 3682,
+    monthlyDownloads: 3341,
     url: 'https://www.npmjs.com/package/ng-generic-pipe',
   },
   {
     name: 'ng-for-track-by-property',
     description: 'Angular global trackBy property directive with strict type checking.',
     version: '22.0.0',
-    monthlyDownloads: 1404,
+    monthlyDownloads: 1354,
     url: 'https://www.npmjs.com/package/ng-for-track-by-property',
   },
   {
@@ -155,14 +155,14 @@ export const PACKAGES: readonly NpmPackage[] = [
     description:
       'With express-fast-json-stringify, you can leverage fast-json-stringify in your Express application to improve JSON serialization performance',
     version: '3.0.2',
-    monthlyDownloads: 839,
+    monthlyDownloads: 838,
     url: 'https://www.npmjs.com/package/express-fast-json-stringify',
   },
   {
     name: 'ng-simple-state',
     description: 'Simple state management in Angular with only Services and Signal.',
     version: '22.1.0',
-    monthlyDownloads: 764,
+    monthlyDownloads: 662,
     url: 'https://www.npmjs.com/package/ng-simple-state',
   },
   {
@@ -176,31 +176,31 @@ export const PACKAGES: readonly NpmPackage[] = [
     name: 'ng-lock',
     description: 'Angular decorator for lock a function and user interface while a task running.',
     version: '22.0.0',
-    monthlyDownloads: 228,
+    monthlyDownloads: 290,
     url: 'https://www.npmjs.com/package/ng-lock',
-  },
-  {
-    name: 'pg-telaio',
-    description:
-      'A sql tagged template for node-postgres, with pipelined queries underneath, without replacing its Pool',
-    version: '1.0.0',
-    monthlyDownloads: 41,
-    url: 'https://www.npmjs.com/package/pg-telaio',
   },
   {
     name: 'turbo-array',
     description:
       'Turbo Array is a lightweight, high-performance, fast library that allows you to build lazy evaluation pipelines for arrays.',
     version: '1.3.0',
-    monthlyDownloads: 40,
+    monthlyDownloads: 43,
     url: 'https://www.npmjs.com/package/turbo-array',
+  },
+  {
+    name: 'pg-telaio',
+    description:
+      'A sql tagged template for node-postgres, with pipelined queries underneath, without replacing its Pool',
+    version: '1.0.0',
+    monthlyDownloads: 35,
+    url: 'https://www.npmjs.com/package/pg-telaio',
   },
 ];
 
 export const OS_STATS: OpenSourceStats = {
-  npmMonthlyDownloads: 111486,
+  npmMonthlyDownloads: 103552,
   npmPackages: 12,
-  githubStars: 323,
-  githubRepos: 96,
-  updatedAt: '2026-11-27',
+  githubStars: 324,
+  githubRepos: 98,
+  updatedAt: '2026-12-02',
 };
