@@ -1,8 +1,16 @@
-// Articoli pubblicati su https://dev.to/nigrosimone (API pubblica dev.to, 02/12/2026).
+// Articoli pubblicati su https://dev.to/nigrosimone (API pubblica dev.to, 07/12/2026).
 // Per aggiornarli: npm run update-data (rigenera questo file).
 import type { Article } from './types';
 
 export const ARTICLES: readonly Article[] = [
+  {
+    title: '@ngneat/cashew is abandoned: migrate to ng-http-caching by changing one import',
+    url: 'https://dev.to/nigrosimone/ngneatcashew-is-abandoned-migrate-to-ng-http-caching-by-changing-one-import-2ijo',
+    date: '2026-12-06',
+    readingMinutes: 3,
+    tags: ['angular', 'typescript', 'webdev', 'javascript'],
+    reactions: 0,
+  },
   {
     title: 'I built a small arena where AI models write robot brains and then fight each other',
     url: 'https://dev.to/nigrosimone/i-built-a-small-arena-where-ai-models-write-robot-brains-and-then-fight-each-other-3do7',
