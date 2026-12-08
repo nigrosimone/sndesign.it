@@ -23,22 +23,22 @@
 - [fulmine.js](https://www.npmjs.com/package/fulmine.js): Fulmine.js ⚡ A blazing-fast Express.js compatible HTTP server on uWebSockets.js. - 4667 download/mese, 36 stelle, sito: https://fulmine.sndesign.it/
 - [ng-as](https://www.npmjs.com/package/ng-as): Angular pipe and directive for type casting template variables. - 4412 download/mese, 9 stelle
 - [ng-generic-pipe](https://www.npmjs.com/package/ng-generic-pipe): Generic pipe for Angular application for use a component method into component template - 3076 download/mese, 21 stelle
-- [codice-fiscale](https://packagist.org/packages/nigrosimone/codicefiscale): Libreria PHP per la validazione dei Codici Fiscali italiani a 16 caratteri con supporto per l'omocodia - 2069 download/mese, 17 stelle
+- [codice-fiscale](https://packagist.org/packages/nigrosimone/codicefiscale): Libreria PHP per la validazione dei Codici Fiscali italiani a 16 caratteri con supporto per l'omocodia - 2090 download/mese, 17 stelle, sito: https://www.sndesign.it/codice-fiscale/
 - [ng-for-track-by-property](https://www.npmjs.com/package/ng-for-track-by-property): Angular global trackBy property directive with strict type checking. - 1473 download/mese, 28 stelle
 - [ng-simple-state](https://www.npmjs.com/package/ng-simple-state): Simple state management in Angular with only Services and Signal. - 932 download/mese, 46 stelle
 - [ng-lock](https://www.npmjs.com/package/ng-lock): Angular decorator for lock a function and user interface while a task running. - 417 download/mese, 10 stelle
 - [llms-robot-arena](https://github.com/nigrosimone/llms-robot-arena): An arena where LLMs write robot controllers and their code competes. - 13 stelle, sito: https://llms-robot-arena.sndesign.it/
 - [postgres-benchmarks](https://github.com/nigrosimone/postgres-benchmarks): A benchmark focusing on the performance of Postgres client libraries for Node.js, brianc/node-postgres VS porsager/postgres - 8 stelle
-- Totale: 13 pacchetti su npm e Packagist, 100.448 download/mese, 325 stelle GitHub
+- Totale: 13 pacchetti su npm e Packagist, 100.469 download/mese, 325 stelle GitHub
 
 ## Contributi ad altri progetti open source
 
-- [src: add MakeCallback() taking an Environment](https://github.com/nodejs/node/pull/66510) su [nodejs/node](https://github.com/nodejs/node) (123.711 stelle)
-- [node-api: find the Environment once](https://github.com/nodejs/node/pull/66509) su [nodejs/node](https://github.com/nodejs/node) (123.711 stelle)
-- [stream: run a replaced write() in the flowing pipe](https://github.com/nodejs/node/pull/66596) su [nodejs/node](https://github.com/nodejs/node) (123.711 stelle)
-- [src: skip the async id stack when nobody sees it](https://github.com/nodejs/node/pull/66511) su [nodejs/node](https://github.com/nodejs/node) (123.711 stelle)
-- [src: do not shrink async resources on every pop](https://github.com/nodejs/node/pull/66344) su [nodejs/node](https://github.com/nodejs/node) (123.711 stelle)
-- [src: cut small costs in node::MakeCallback](https://github.com/nodejs/node/pull/66395) su [nodejs/node](https://github.com/nodejs/node) (123.711 stelle)
+- [src: add MakeCallback() taking an Environment](https://github.com/nodejs/node/pull/66510) su [nodejs/node](https://github.com/nodejs/node) (123.720 stelle)
+- [node-api: find the Environment once](https://github.com/nodejs/node/pull/66509) su [nodejs/node](https://github.com/nodejs/node) (123.720 stelle)
+- [stream: run a replaced write() in the flowing pipe](https://github.com/nodejs/node/pull/66596) su [nodejs/node](https://github.com/nodejs/node) (123.720 stelle)
+- [src: skip the async id stack when nobody sees it](https://github.com/nodejs/node/pull/66511) su [nodejs/node](https://github.com/nodejs/node) (123.720 stelle)
+- [src: do not shrink async resources on every pop](https://github.com/nodejs/node/pull/66344) su [nodejs/node](https://github.com/nodejs/node) (123.720 stelle)
+- [src: cut small costs in node::MakeCallback](https://github.com/nodejs/node/pull/66395) su [nodejs/node](https://github.com/nodejs/node) (123.720 stelle)
 - [perf(core): tree-shake TransferState from resources without hydration](https://github.com/angular/angular/pull/72241) su [angular/angular](https://github.com/angular/angular) (101.758 stelle)
 - [refactor(core): make the animate.enter and animate.leave runtime tree-shakable](https://github.com/angular/angular/pull/70991) su [angular/angular](https://github.com/angular/angular) (101.758 stelle)
 - [Stop reading frames after a dropped PONG ended the socket](https://github.com/uNetworking/uWebSockets/pull/1972) su [uNetworking/uWebSockets](https://github.com/uNetworking/uWebSockets) (19.035 stelle)

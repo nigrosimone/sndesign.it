@@ -58,9 +58,10 @@ export const PROJECTS: readonly Project[] = [
       "Libreria PHP per la validazione dei Codici Fiscali italiani a 16 caratteri con supporto per l'omocodia",
     language: 'PHP',
     stars: 17,
-    monthlyDownloads: 2069,
+    monthlyDownloads: 2090,
     repoUrl: 'https://github.com/nigrosimone/codice-fiscale',
     packageUrl: 'https://packagist.org/packages/nigrosimone/codicefiscale',
+    siteUrl: 'https://www.sndesign.it/codice-fiscale/',
   },
   {
     name: 'ng-for-track-by-property',
@@ -134,7 +135,7 @@ export const PACKAGES: readonly NpmPackage[] = [
   {
     name: 'ng-as',
     description: 'Angular pipe and directive for type casting template variables.',
-    version: '22.1.0',
+    version: '22.2.0',
     monthlyDownloads: 4412,
     url: 'https://www.npmjs.com/package/ng-as',
   },
@@ -201,8 +202,8 @@ export const PACKAGES: readonly NpmPackage[] = [
 ];
 
 export const OS_STATS: OpenSourceStats = {
-  monthlyDownloads: 100448,
-  packagistMonthlyDownloads: 2069,
+  monthlyDownloads: 100469,
+  packagistMonthlyDownloads: 2090,
   packages: 13,
   githubStars: 325,
   githubRepos: 100,
