@@ -35,9 +35,9 @@ export class Hero {
   protected readonly stats = computed(() => {
     const github = githubStat(this.live.githubStars(), CONTRIBUTION_STATS.mergedPullRequests);
     return [
-      this.stat(this.live.npmDownloads(), '', 'hero.stats.downloads'),
+      this.stat(this.live.downloads(), '', 'hero.stats.downloads'),
       this.stat(github.value, '+', github.labelKey),
-      this.stat(OS_STATS.npmPackages, '', 'hero.stats.packages'),
+      this.stat(OS_STATS.packages, '', 'hero.stats.packages'),
       this.stat(new Date().getFullYear() - PROFILE.developerSinceYear, '', 'hero.stats.years'),
     ];
   });

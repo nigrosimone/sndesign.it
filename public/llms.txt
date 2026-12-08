@@ -1,8 +1,8 @@
 # Simone Nigro - Full-Stack Developer & Tech Lead
 
 > Portfolio personale di Simone Nigro, full-stack developer e tech lead italiano (Avellino, Campania) in
-> ACCA software S.p.A. Autore di librerie open source Angular e Node.js pubblicate su npm con
-> oltre 98.000 download al mese. Programma dal 1999, sviluppatore dal 2004. Ha
+> ACCA software S.p.A. Autore di librerie open source Angular, Node.js e PHP pubblicate su npm e Packagist con
+> oltre 100.000 download al mese. Programma dal 1999, sviluppatore dal 2004. Ha
 > contribuito con pull request al core di Node.js e ad Angular, e al core di WordPress (5.5). Sito bilingue: italiano su /, inglese su /en/. Il sito espone i
 > propri contenuti anche via WebMCP (navigator.modelContext): get_profile,
 > list_open_source_projects, list_contributions, list_articles, get_contacts.
@@ -29,7 +29,7 @@
 - [ng-lock](https://www.npmjs.com/package/ng-lock): Angular decorator for lock a function and user interface while a task running. - 417 download/mese, 10 stelle
 - [llms-robot-arena](https://github.com/nigrosimone/llms-robot-arena): An arena where LLMs write robot controllers and their code competes. - 13 stelle, sito: https://llms-robot-arena.sndesign.it/
 - [postgres-benchmarks](https://github.com/nigrosimone/postgres-benchmarks): A benchmark focusing on the performance of Postgres client libraries for Node.js, brianc/node-postgres VS porsager/postgres - 8 stelle
-- Totale: 12 pacchetti npm, 98.379 download/mese, 325 stelle GitHub
+- Totale: 13 pacchetti su npm e Packagist, 100.448 download/mese, 325 stelle GitHub
 
 ## Contributi ad altri progetti open source
 

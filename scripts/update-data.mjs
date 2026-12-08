@@ -19,6 +19,7 @@ const PUBLIC_DIR = join(ROOT_DIR, 'public');
 const HIDDEN_PROJECTS = new Set(['sndesign.it']);
 
 // Repo PHP pubblicati su Packagist: nome repo -> nome pacchetto.
+// Sommati a quelli npm nei totali del sito.
 const PACKAGIST_PACKAGES = { 'codice-fiscale': `${GITHUB_USER}/codicefiscale` };
 
 // Sotto entrambe le soglie un progetto abbassa la media più di quanto aggiunga.
@@ -216,9 +217,15 @@ const packages = search.objects
   }))
   .sort((a, b) => b.monthlyDownloads - a.monthlyDownloads);
 
+const npmMonthlyDownloads = packages.reduce((sum, p) => sum + p.monthlyDownloads, 0);
+const packagistNames = Object.keys(PACKAGIST_PACKAGES);
+const packagistMonthlyDownloads = packagistNames.reduce((sum, r) => sum + downloadsByPackage.get(r), 0);
+
 const stats = {
-  npmMonthlyDownloads: packages.reduce((sum, p) => sum + p.monthlyDownloads, 0),
-  npmPackages: packages.length,
+  monthlyDownloads: npmMonthlyDownloads + packagistMonthlyDownloads,
+  // Il browser aggiorna dal vivo solo la parte npm: questa resta fissa.
+  packagistMonthlyDownloads,
+  packages: packages.length + packagistNames.length,
   githubStars: originalRepos.reduce((sum, r) => sum + r.stargazers_count, 0),
   githubRepos: repos.length,
   updatedAt: today(),
@@ -349,8 +356,8 @@ const contributionLine = (c) =>
 const llmsTxt = `# Simone Nigro - Full-Stack Developer & Tech Lead
 
 > Portfolio personale di Simone Nigro, full-stack developer e tech lead italiano (Avellino, Campania) in
-> ACCA software S.p.A. Autore di librerie open source Angular e Node.js pubblicate su npm con
-> oltre ${fmt(Math.floor(stats.npmMonthlyDownloads / 1000) * 1000)} download al mese. Programma dal 1999, sviluppatore dal 2004. Ha
+> ACCA software S.p.A. Autore di librerie open source Angular, Node.js e PHP pubblicate su npm e Packagist con
+> oltre ${fmt(Math.floor(stats.monthlyDownloads / 1000) * 1000)} download al mese. Programma dal 1999, sviluppatore dal 2004. Ha
 > contribuito con pull request al core di Node.js e ad Angular, e al core di WordPress (5.5). Sito bilingue: italiano su /, inglese su /en/. Il sito espone i
 > propri contenuti anche via WebMCP (navigator.modelContext): get_profile,
 > list_open_source_projects, list_contributions, list_articles, get_contacts.
@@ -367,7 +374,7 @@ const llmsTxt = `# Simone Nigro - Full-Stack Developer & Tech Lead
 ## Progetti open source (dati npm/GitHub del ${formatDate(stats.updatedAt)})
 
 ${projects.map(projectLine).join('\n')}
-- Totale: ${stats.npmPackages} pacchetti npm, ${fmt(stats.npmMonthlyDownloads)} download/mese, ${fmt(stats.githubStars)} stelle GitHub
+- Totale: ${stats.packages} pacchetti su npm e Packagist, ${fmt(stats.monthlyDownloads)} download/mese, ${fmt(stats.githubStars)} stelle GitHub
 
 ## Contributi ad altri progetti open source
 
@@ -397,7 +404,7 @@ await writeFile(
 );
 
 console.log(`✔ Dati aggiornati al ${formatDate(stats.updatedAt)}:`);
-console.log(`  ${stats.npmPackages} pacchetti npm, ${stats.npmMonthlyDownloads} download/mese`);
+console.log(`  ${stats.packages} pacchetti su npm e Packagist, ${stats.monthlyDownloads} download/mese`);
 console.log(`  ${stats.githubStars} stelle GitHub, ${articles.length} articoli dev.to`);
 console.log(`  ${contributionStats.mergedPullRequests} PR mergiate su progetti di altri`);
 console.log(`  ${contributionCalendar.total} contributi GitHub nell'ultimo anno`);

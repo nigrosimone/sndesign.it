@@ -17,9 +17,9 @@ export class Projects {
   private readonly transloco = inject(TranslocoService);
   private readonly lang = this.transloco.getActiveLang() as Lang;
 
-  protected readonly packagesCount = OS_STATS.npmPackages;
+  protected readonly packagesCount = OS_STATS.packages;
   protected readonly downloadsFmt = computed(() =>
-    formatNumber(this.live.npmDownloads(), this.lang),
+    formatNumber(this.live.downloads(), this.lang),
   );
   // A new repo has no translated description yet: fall back to the GitHub one.
   private readonly translation = this.transloco.getTranslation(this.lang);

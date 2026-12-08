@@ -35,7 +35,7 @@ const LABELS = {
     contributions: 'Contributi open source',
     perMonth: 'download/mese',
     openSourceSum: (s, n, stars) =>
-      `${s.npmPackages} pacchetti npm, ${n(s.npmMonthlyDownloads)} download al mese${stars ? `, ${n(s.githubStars)} stelle su GitHub` : ''}.`,
+      `${s.packages} pacchetti su npm e Packagist, ${n(s.monthlyDownloads)} download al mese${stars ? `, ${n(s.githubStars)} stelle su GitHub` : ''}.`,
     contributionsSum: (s) =>
       `${s.mergedPullRequests} pull request mergiate in ${s.repos} progetti di altri, tra cui:`,
     updated: 'Aggiornato al',
@@ -53,7 +53,7 @@ const LABELS = {
     contributions: 'Open source contributions',
     perMonth: 'downloads/month',
     openSourceSum: (s, n, stars) =>
-      `${s.npmPackages} npm packages, ${n(s.npmMonthlyDownloads)} downloads per month${stars ? `, ${n(s.githubStars)} GitHub stars` : ''}.`,
+      `${s.packages} packages on npm and Packagist, ${n(s.monthlyDownloads)} downloads per month${stars ? `, ${n(s.githubStars)} GitHub stars` : ''}.`,
     contributionsSum: (s) =>
       `${s.mergedPullRequests} merged pull requests in ${s.repos} projects of other people, including:`,
     updated: 'Updated on',
@@ -77,7 +77,7 @@ const font = (await readFile(join(PUBLIC_DIR, 'fonts', 'space-grotesk-latin.woff
 function render(lang, i18n) {
   const l = LABELS[lang];
   // Come nel sito: "oltre {{downloads}} download" prende il numero dai dati.
-  const params = { downloads: formatThousands(OS_STATS.npmMonthlyDownloads, lang) };
+  const params = { downloads: formatThousands(OS_STATS.monthlyDownloads, lang) };
   const t = (key) =>
     esc((get(i18n, key) ?? key).replace(/\{\{(\w+)\}\}/g, (m, name) => params[name] ?? m));
   const num = (n) => new Intl.NumberFormat(LOCALES[lang]).format(n);

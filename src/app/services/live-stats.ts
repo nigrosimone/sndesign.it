@@ -25,7 +25,7 @@ interface NpmDownloads {
  */
 @Service()
 export class LiveStats {
-  readonly npmDownloads = signal(OS_STATS.npmMonthlyDownloads);
+  readonly downloads = signal(OS_STATS.monthlyDownloads);
   readonly githubStars = signal(OS_STATS.githubStars);
   readonly packageDownloads = signal<ReadonlyMap<string, number>>(new Map());
   readonly repoStars = signal<ReadonlyMap<string, number>>(new Map());
@@ -75,7 +75,7 @@ export class LiveStats {
       }
       if (total > 0) {
         this.packageDownloads.set(map);
-        this.npmDownloads.set(total);
+        this.downloads.set(total + OS_STATS.packagistMonthlyDownloads);
       }
     } catch {
       // Offline or API unreachable: keep the static data.

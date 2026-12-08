@@ -27,8 +27,9 @@ export interface Article {
 }
 
 export interface OpenSourceStats {
-  npmMonthlyDownloads: number;
-  npmPackages: number;
+  monthlyDownloads: number;
+  packagistMonthlyDownloads: number;
+  packages: number;
   githubStars: number;
   githubRepos: number;
   updatedAt: string;

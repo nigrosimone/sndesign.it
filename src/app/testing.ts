@@ -24,7 +24,7 @@ export function provideLiveStatsStub(): Provider {
   return {
     provide: LiveStats,
     useValue: {
-      npmDownloads: signal(77749),
+      downloads: signal(77749),
       githubStars: signal(263),
       packageDownloads: signal(new Map<string, number>()),
       repoStars: signal(new Map<string, number>()),

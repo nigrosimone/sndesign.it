@@ -112,7 +112,7 @@ export const PACKAGES: readonly NpmPackage[] = [
     name: 'ng-let',
     description:
       'Angular structural directive for sharing data as local variable into html component template.',
-    version: '22.0.0',
+    version: '22.1.0',
     monthlyDownloads: 65929,
     url: 'https://www.npmjs.com/package/ng-let',
   },
@@ -201,8 +201,9 @@ export const PACKAGES: readonly NpmPackage[] = [
 ];
 
 export const OS_STATS: OpenSourceStats = {
-  npmMonthlyDownloads: 98379,
-  npmPackages: 12,
+  monthlyDownloads: 100448,
+  packagistMonthlyDownloads: 2069,
+  packages: 13,
   githubStars: 325,
   githubRepos: 100,
   updatedAt: '2026-12-08',

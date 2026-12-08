@@ -60,7 +60,7 @@ describe('LiveStats', () => {
     stats.start();
 
     await vi.waitFor(() => {
-      expect(stats.npmDownloads()).toBe(60000);
+      expect(stats.downloads()).toBe(60000 + OS_STATS.packagistMonthlyDownloads);
     });
     expect(stats.packageDownloads().get('ng-let')).toBe(60000);
     expect(stats.githubStars()).toBe(50);
@@ -79,7 +79,7 @@ describe('LiveStats', () => {
     stats.start();
     await new Promise((resolve) => setTimeout(resolve, 0));
 
-    expect(stats.npmDownloads()).toBe(OS_STATS.npmMonthlyDownloads);
+    expect(stats.downloads()).toBe(OS_STATS.monthlyDownloads);
     expect(stats.githubStars()).toBe(OS_STATS.githubStars);
   });
 
@@ -94,6 +94,6 @@ describe('LiveStats', () => {
     await Promise.resolve();
 
     expect(fetchSpy).not.toHaveBeenCalled();
-    expect(stats.npmDownloads()).toBe(OS_STATS.npmMonthlyDownloads);
+    expect(stats.downloads()).toBe(OS_STATS.monthlyDownloads);
   });
 });

@@ -35,7 +35,7 @@ export const WEBMCP_TOOLS = [
   ),
   tool(
     'list_open_source_projects',
-    "Simone Nigro's open source projects with GitHub stars and monthly npm downloads.",
+    "Simone Nigro's open source projects with GitHub stars and monthly downloads (npm and Packagist).",
     { stats: OS_STATS, projects: PROJECTS, npmPackages: PACKAGES },
   ),
   tool(

@@ -30,7 +30,7 @@ import { Projects } from '../projects/projects';
 const SITE_URL = 'https://www.sndesign.it/';
 // The descriptions say "over N downloads": N comes from the data, like in the hero.
 const withDownloads = (text: string, lang: 'it' | 'en') =>
-  text.replace('{{downloads}}', formatThousands(OS_STATS.npmMonthlyDownloads, lang));
+  text.replace('{{downloads}}', formatThousands(OS_STATS.monthlyDownloads, lang));
 const META = {
   it: {
     title: it['meta.title'],

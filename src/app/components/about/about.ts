@@ -20,7 +20,7 @@ export class About {
   protected readonly languageKeys = LANGUAGE_KEYS;
   protected readonly experience = EXPERIENCE;
   // Same number as the hero, rounded down because the text says "over".
-  protected readonly bioParams = { downloads: formatThousands(OS_STATS.npmMonthlyDownloads, this.lang) };
+  protected readonly bioParams = { downloads: formatThousands(OS_STATS.monthlyDownloads, this.lang) };
   // Generated at build time by scripts/build-cv.mjs.
   protected readonly cvUrl = `/simone-nigro-cv-${this.lang}.pdf`;
 }
