@@ -1,6 +1,6 @@
 /**
  * Rigenera src/app/data/open-source.ts, articles.ts e contributions.ts
- * con i dati aggiornati dalle API pubbliche di GitHub, npm e dev.to.
+ * con i dati aggiornati dalle API pubbliche di GitHub, npm, Packagist e dev.to.
  *
  * Uso: npm run update-data
  */
@@ -17,6 +17,9 @@ const DATA_DIR = join(ROOT_DIR, 'src', 'app', 'data');
 const PUBLIC_DIR = join(ROOT_DIR, 'public');
 
 const HIDDEN_PROJECTS = new Set(['sndesign.it']);
+
+// Repo PHP pubblicati su Packagist: nome repo -> nome pacchetto.
+const PACKAGIST_PACKAGES = { 'codice-fiscale': `${GITHUB_USER}/codicefiscale` };
 
 // Sotto entrambe le soglie un progetto abbassa la media più di quanto aggiunga.
 const MIN_PROJECT_STARS = 5;
@@ -102,6 +105,10 @@ if (packageNames.length > 0) {
     }
   }
 }
+for (const [repo, pkg] of Object.entries(PACKAGIST_PACKAGES)) {
+  const res = await fetchJson(`https://packagist.org/packages/${pkg}/stats.json`);
+  downloadsByPackage.set(repo, res.downloads.monthly);
+}
 const devtoArticles = await fetchJson(
   `https://dev.to/api/articles?username=${DEVTO_USER}&per_page=100`,
 );
@@ -169,16 +176,16 @@ const npmPackageNames = new Set(packageNames);
 const projects = originalRepos
   .filter((repo) => !repo.archived && !HIDDEN_PROJECTS.has(repo.name))
   .map((repo) => {
-    const isPhp = repo.language === 'PHP';
+    const packagist = PACKAGIST_PACKAGES[repo.name];
     return {
       name: repo.name,
       description: repo.description ?? '',
       language: repo.language ?? 'TypeScript',
       stars: repo.stargazers_count,
-      monthlyDownloads: isPhp ? undefined : downloadsByPackage.get(repo.name),
+      monthlyDownloads: downloadsByPackage.get(repo.name),
       repoUrl: repo.html_url,
-      packageUrl: isPhp
-        ? `https://packagist.org/packages/${GITHUB_USER}/codicefiscale`
+      packageUrl: packagist
+        ? `https://packagist.org/packages/${packagist}`
         : npmPackageNames.has(repo.name)
           ? `https://www.npmjs.com/package/${repo.name}`
           : undefined,
@@ -281,7 +288,7 @@ const contributionCalendar = {
 // formato. Le stringhe con apostrofo restano tra doppi apici (scelta di Prettier).
 const ts = (value) => JSON.stringify(value, null, 2);
 
-const openSourceFile = `// Dati raccolti dalle API pubbliche di GitHub e npm il ${formatDate(stats.updatedAt)}.
+const openSourceFile = `// Dati raccolti dalle API pubbliche di GitHub, npm e Packagist il ${formatDate(stats.updatedAt)}.
 // Per aggiornarli: npm run update-data (rigenera questo file).
 import type { NpmPackage, OpenSourceStats, Project } from './types';
 

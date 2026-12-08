@@ -1,4 +1,4 @@
-// Pull request mergiate su progetti di altri (API pubblica GitHub, 07/12/2026).
+// Pull request mergiate su progetti di altri (API pubblica GitHub, 08/12/2026).
 // Per aggiornarle: npm run update-data (rigenera questo file).
 import type { Contribution, ContributionCalendar, ContributionStats } from './types';
 
@@ -6,7 +6,7 @@ export const CONTRIBUTIONS: readonly Contribution[] = [
   {
     repo: 'nodejs/node',
     repoUrl: 'https://github.com/nodejs/node',
-    stars: 123638,
+    stars: 123711,
     number: 66510,
     title: 'src: add MakeCallback() taking an Environment',
     url: 'https://github.com/nodejs/node/pull/66510',
@@ -15,7 +15,7 @@ export const CONTRIBUTIONS: readonly Contribution[] = [
   {
     repo: 'nodejs/node',
     repoUrl: 'https://github.com/nodejs/node',
-    stars: 123638,
+    stars: 123711,
     number: 66509,
     title: 'node-api: find the Environment once',
     url: 'https://github.com/nodejs/node/pull/66509',
@@ -24,7 +24,7 @@ export const CONTRIBUTIONS: readonly Contribution[] = [
   {
     repo: 'nodejs/node',
     repoUrl: 'https://github.com/nodejs/node',
-    stars: 123638,
+    stars: 123711,
     number: 66596,
     title: 'stream: run a replaced write() in the flowing pipe',
     url: 'https://github.com/nodejs/node/pull/66596',
@@ -33,7 +33,7 @@ export const CONTRIBUTIONS: readonly Contribution[] = [
   {
     repo: 'nodejs/node',
     repoUrl: 'https://github.com/nodejs/node',
-    stars: 123638,
+    stars: 123711,
     number: 66511,
     title: 'src: skip the async id stack when nobody sees it',
     url: 'https://github.com/nodejs/node/pull/66511',
@@ -42,7 +42,7 @@ export const CONTRIBUTIONS: readonly Contribution[] = [
   {
     repo: 'nodejs/node',
     repoUrl: 'https://github.com/nodejs/node',
-    stars: 123638,
+    stars: 123711,
     number: 66344,
     title: 'src: do not shrink async resources on every pop',
     url: 'https://github.com/nodejs/node/pull/66344',
@@ -51,7 +51,7 @@ export const CONTRIBUTIONS: readonly Contribution[] = [
   {
     repo: 'nodejs/node',
     repoUrl: 'https://github.com/nodejs/node',
-    stars: 123638,
+    stars: 123711,
     number: 66395,
     title: 'src: cut small costs in node::MakeCallback',
     url: 'https://github.com/nodejs/node/pull/66395',
@@ -60,7 +60,7 @@ export const CONTRIBUTIONS: readonly Contribution[] = [
   {
     repo: 'angular/angular',
     repoUrl: 'https://github.com/angular/angular',
-    stars: 101752,
+    stars: 101758,
     number: 72241,
     title: 'perf(core): tree-shake TransferState from resources without hydration',
     url: 'https://github.com/angular/angular/pull/72241',
@@ -69,7 +69,7 @@ export const CONTRIBUTIONS: readonly Contribution[] = [
   {
     repo: 'angular/angular',
     repoUrl: 'https://github.com/angular/angular',
-    stars: 101752,
+    stars: 101758,
     number: 70991,
     title: 'refactor(core): make the animate.enter and animate.leave runtime tree-shakable',
     url: 'https://github.com/angular/angular/pull/70991',
@@ -78,7 +78,7 @@ export const CONTRIBUTIONS: readonly Contribution[] = [
   {
     repo: 'uNetworking/uWebSockets',
     repoUrl: 'https://github.com/uNetworking/uWebSockets',
-    stars: 19034,
+    stars: 19035,
     number: 1972,
     title: 'Stop reading frames after a dropped PONG ended the socket',
     url: 'https://github.com/uNetworking/uWebSockets/pull/1972',
@@ -87,7 +87,7 @@ export const CONTRIBUTIONS: readonly Contribution[] = [
   {
     repo: 'uNetworking/uWebSockets',
     repoUrl: 'https://github.com/uNetworking/uWebSockets',
-    stars: 19034,
+    stars: 19035,
     number: 1952,
     title: 'Accept the asterisk form for OPTIONS',
     url: 'https://github.com/uNetworking/uWebSockets/pull/1952',
@@ -96,7 +96,7 @@ export const CONTRIBUTIONS: readonly Contribution[] = [
   {
     repo: 'uNetworking/uWebSockets',
     repoUrl: 'https://github.com/uNetworking/uWebSockets',
-    stars: 19034,
+    stars: 19035,
     number: 1951,
     title: 'Answer 400 to a request target that is not visible ASCII',
     url: 'https://github.com/uNetworking/uWebSockets/pull/1951',
@@ -105,7 +105,7 @@ export const CONTRIBUTIONS: readonly Contribution[] = [
   {
     repo: 'uNetworking/uWebSockets',
     repoUrl: 'https://github.com/uNetworking/uWebSockets',
-    stars: 19034,
+    stars: 19035,
     number: 1950,
     title: 'Skip trailer fields after the last chunk, and answer 400 to a bare LF in them',
     url: 'https://github.com/uNetworking/uWebSockets/pull/1950',
@@ -114,7 +114,7 @@ export const CONTRIBUTIONS: readonly Contribution[] = [
   {
     repo: 'uNetworking/uWebSockets',
     repoUrl: 'https://github.com/uNetworking/uWebSockets',
-    stars: 19034,
+    stars: 19035,
     number: 1949,
     title: 'Reject a Host header with a path, a query or a fragment',
     url: 'https://github.com/uNetworking/uWebSockets/pull/1949',
@@ -123,7 +123,7 @@ export const CONTRIBUTIONS: readonly Contribution[] = [
   {
     repo: 'feathersjs/feathers',
     repoUrl: 'https://github.com/feathersjs/feathers',
-    stars: 15261,
+    stars: 15262,
     number: 3731,
     title: 'fix(socketio): attach to a server built on uWebSockets.js',
     url: 'https://github.com/feathersjs/feathers/pull/3731',
@@ -295,6 +295,15 @@ export const CONTRIBUTIONS: readonly Contribution[] = [
     repo: 'tsedio/tsed',
     repoUrl: 'https://github.com/tsedio/tsed',
     stars: 3092,
+    number: 3534,
+    title: 'perf(json-mapper): serialize a Date without toISOString()',
+    url: 'https://github.com/tsedio/tsed/pull/3534',
+    date: '2026-12-07',
+  },
+  {
+    repo: 'tsedio/tsed',
+    repoUrl: 'https://github.com/tsedio/tsed',
+    stars: 3092,
     number: 3528,
     title: 'fix(schema): set the deepObject style on generic query models',
     url: 'https://github.com/tsedio/tsed/pull/3528',
@@ -336,15 +345,6 @@ export const CONTRIBUTIONS: readonly Contribution[] = [
     title: 'feat(apollo): bind Apollo on the fulmine.js platform',
     url: 'https://github.com/tsedio/tsed/pull/3538',
     date: '2026-11-23',
-  },
-  {
-    repo: 'tsedio/tsed',
-    repoUrl: 'https://github.com/tsedio/tsed',
-    stars: 3092,
-    number: 3532,
-    title: 'feat(socketio): attach to the uWebSockets.js app of PlatformFulmine',
-    url: 'https://github.com/tsedio/tsed/pull/3532',
-    date: '2026-11-13',
   },
   {
     repo: 'dimdenGD/ultimate-express',
@@ -403,7 +403,7 @@ export const CONTRIBUTIONS: readonly Contribution[] = [
 ];
 
 export const CONTRIBUTION_STATS: ContributionStats = {
-  mergedPullRequests: 477,
+  mergedPullRequests: 479,
   repos: 46,
   searchUrl:
     'https://github.com/search?type=pullrequests&q=is%3Apr%20is%3Amerged%20author%3Anigrosimone%20-user%3Anigrosimone',
@@ -411,9 +411,9 @@ export const CONTRIBUTION_STATS: ContributionStats = {
 
 export const CONTRIBUTION_CALENDAR: ContributionCalendar = {
   from: '2025-12-07',
-  total: 2928,
+  total: 2938,
   levels:
-    '110001110000010000110111101111110010001011111101101011001111111201000000010001000100001110110111111010001210011110001001001111100001101001000100011001000000000001001010000010000101112001010000001111100001100010000100100000011121214400111423222221112114211211111111101112112111122121111112111111111111111011211111111111110111111111111111111111101111021111111111110011',
+    '1100011100000100001101111011111100100010111111011010110011111112010000000100010001000011101101111110100012100111100010010011111000011010010001000110010000000000010010100000100001011120010100000011111000011000100001001000000111212144001114232222211121142112111111111011121121111221211111121111111111111110112111111111111101111111111111111111111011110211111111111100111',
   counts: [
     7, 4, 0, 0, 0, 7, 1, 12, 0, 0, 0, 0, 0, 13, 0, 0, 0, 0, 8, 7, 0, 6, 1, 6, 3, 0, 10, 2, 4, 5, 4,
     4, 0, 0, 1, 0, 0, 0, 1, 0, 1, 3, 8, 2, 3, 1, 0, 2, 3, 0, 1, 0, 1, 1, 0, 0, 4, 3, 1, 1, 1, 1, 10,
@@ -426,7 +426,7 @@ export const CONTRIBUTION_CALENDAR: ContributionCalendar = {
     15, 2, 19, 27, 20, 25, 100, 39, 15, 21, 35, 17, 17, 25, 5, 2, 1, 3, 1, 1, 0, 16, 14, 5, 32, 7,
     5, 33, 8, 8, 7, 17, 30, 37, 14, 35, 13, 16, 12, 6, 8, 15, 31, 8, 8, 9, 11, 10, 7, 6, 7, 7, 8,
     11, 8, 9, 9, 1, 0, 19, 20, 47, 7, 6, 1, 12, 15, 6, 3, 19, 18, 5, 9, 14, 2, 0, 1, 16, 6, 11, 7,
-    4, 2, 16, 13, 11, 11, 3, 13, 8, 10, 10, 14, 6, 13, 12, 24, 12, 0, 5, 10, 8, 1, 0, 26, 17, 17, 1,
-    12, 13, 10, 13, 1, 3, 3, 7, 4, 0, 0, 14, 6,
+    4, 2, 16, 13, 11, 11, 3, 13, 8, 10, 10, 14, 8, 13, 12, 24, 12, 0, 5, 10, 8, 1, 0, 26, 17, 17, 1,
+    12, 13, 10, 13, 1, 3, 3, 7, 4, 0, 0, 14, 9, 5,
   ],
 };
