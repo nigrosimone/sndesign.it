@@ -31,6 +31,7 @@ export const PROJECTS: readonly Project[] = [
     monthlyDownloads: 4667,
     repoUrl: 'https://github.com/nigrosimone/fulmine.js',
     packageUrl: 'https://www.npmjs.com/package/fulmine.js',
+    siteUrl: 'https://fulmine.sndesign.it/',
   },
   {
     name: 'ng-as',
@@ -94,6 +95,7 @@ export const PROJECTS: readonly Project[] = [
     language: 'JavaScript',
     stars: 13,
     repoUrl: 'https://github.com/nigrosimone/llms-robot-arena',
+    siteUrl: 'https://llms-robot-arena.sndesign.it/',
   },
   {
     name: 'postgres-benchmarks',

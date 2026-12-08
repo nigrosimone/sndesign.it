@@ -6,6 +6,7 @@ export interface Project {
   monthlyDownloads?: number;
   repoUrl: string;
   packageUrl?: string;
+  siteUrl?: string;
 }
 
 export interface NpmPackage {

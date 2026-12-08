@@ -31,6 +31,16 @@
               </span>
             }
             <span class="card-links">
+              @if (p.siteUrl) {
+                <a
+                  class="bracket-link"
+                  [href]="p.siteUrl"
+                  target="_blank"
+                  rel="noopener"
+                  [attr.aria-label]="t('projects.siteSr', { name: p.name }) + ' (' + t('nav.newTab') + ')'"
+                  >[{{ t('projects.site') }}]</a
+                >
+              }
               <a
                 class="bracket-link"
                 [href]="p.repoUrl"

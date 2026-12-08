@@ -168,6 +168,10 @@ for (let i = 0; i < contributedRepos.length; i += 50) {
   }
 }
 
+// Homepage del repo come sito del progetto, se non è solo la pagina del pacchetto.
+const siteUrl = (homepage) =>
+  homepage && !/npmjs.com|packagist.org|github.com/.test(homepage) ? homepage : undefined;
+
 const originalRepos = repos.filter((r) => !r.fork && r.name !== GITHUB_USER);
 const npmPackageNames = new Set(packageNames);
 
@@ -189,6 +193,7 @@ const projects = originalRepos
         : npmPackageNames.has(repo.name)
           ? `https://www.npmjs.com/package/${repo.name}`
           : undefined,
+      siteUrl: siteUrl(repo.homepage),
     };
   })
   .filter((p) => p.stars >= MIN_PROJECT_STARS || (p.monthlyDownloads ?? 0) >= MIN_PROJECT_DOWNLOADS)
@@ -333,9 +338,10 @@ const fmt = (n) => n.toLocaleString('it-IT');
 const projectLine = (p) => {
   const link = p.packageUrl ?? p.repoUrl;
   const desc = p.description ? `: ${p.description}` : '';
+  const site = p.siteUrl ? `, sito: ${p.siteUrl}` : '';
   const dl = p.monthlyDownloads ? `${fmt(p.monthlyDownloads)} download/mese, ` : '';
   const stars = `${p.stars} ${p.stars === 1 ? 'stella' : 'stelle'}`;
-  return `- [${p.name}](${link})${desc} - ${dl}${stars}`;
+  return `- [${p.name}](${link})${desc} - ${dl}${stars}${site}`;
 };
 const contributionLine = (c) =>
   `- [${c.title}](${c.url}) su [${c.repo}](${c.repoUrl}) (${fmt(c.stars)} stelle)`;

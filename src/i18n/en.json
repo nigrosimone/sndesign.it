@@ -83,6 +83,8 @@
     "downloadsSr": "downloads per month",
     "perMonth": "/month",
     "onRegistry": "{{name}} on {{registry}}",
+    "site": "site",
+    "siteSr": "{{name}} website",
     "all": "all repositories on github",
     "desc": {
       "ng-http-caching": "Cache for HTTP requests in Angular applications.",
