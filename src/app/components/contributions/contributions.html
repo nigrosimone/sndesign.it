@@ -62,7 +62,8 @@
     <details class="contrib-group" [attr.open]="$first ? '' : null" appReveal>
       <summary>
         <h3 class="contrib-head font-mono">
-          {{ g.repo }}
+          <span class="contrib-name">{{ g.repo }}</span>
+          <span class="contrib-count">{{ g.prs.length }} PR</span>
           <span class="contrib-stars">
             <span aria-hidden="true">★</span> {{ g.starsFmt
             }}<span class="sr-only"> {{ t('projects.starsSr') }}</span>

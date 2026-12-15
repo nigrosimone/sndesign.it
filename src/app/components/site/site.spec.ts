@@ -73,5 +73,10 @@ describe('Contributions', () => {
     expect(compiled.querySelectorAll('.contrib-head').length).toBe(
       new Set(CONTRIBUTIONS.map((c) => c.repo)).size,
     );
+    for (const group of compiled.querySelectorAll('.contrib-group')) {
+      const count = group.querySelectorAll('.contrib-pr').length;
+      const badge = group.querySelector('summary .contrib-count');
+      expect(badge?.textContent).toBe(`${String(count)} PR`);
+    }
   });
 });

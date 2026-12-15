@@ -1110,11 +1110,41 @@ ol.timeline {
   margin-block: 0.9rem 1.25rem;
 }
 
+.contrib-count {
+  padding: 0.25em 0.55em;
+  font-size: 0.8rem;
+  white-space: nowrap;
+  color: var(--accent);
+  background: #40e2ed12;
+  border: 1px solid #40e2ed38;
+  border-radius: 0.35rem;
+}
+
 .contrib-stars {
   font-size: 0.8rem;
   color: var(--text-dim);
   white-space: nowrap;
   margin-left: auto;
+}
+
+@media (max-width: 520px) {
+  .contrib-head {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    row-gap: 0.6rem;
+  }
+
+  .contrib-name {
+    grid-column: span 2;
+  }
+
+  .contrib-stars {
+    margin-left: 0;
+  }
+
+  .contrib-head::after {
+    grid-area: 1 / 3 / 3 / 4;
+  }
 }
 
 .contrib-prs {
