@@ -3,58 +3,72 @@
   <div class="scroll-progress" aria-hidden="true"></div>
   <header class="site-header">
     <nav class="container site-nav" [attr.aria-label]="t('nav.label')">
-      <a class="logo font-mono" [href]="base + '#top'" [attr.aria-label]="t('nav.logoAria')">
+      <a class="logo" [href]="base + '#top'" [attr.aria-label]="t('nav.logoAria')">
         SN<span class="logo-cursor" aria-hidden="true">_</span>
       </a>
-      <ul class="nav-links font-mono" role="list" appScrollSpy>
-        <li>
-          <a [href]="base + '#chi-sono'"
-            ><span class="nav-idx" aria-hidden="true">01.</span>{{ t('nav.about') }}</a
-          >
-        </li>
-        <li>
-          <a [href]="base + '#progetti'"
-            ><span class="nav-idx" aria-hidden="true">02.</span>{{ t('nav.projects') }}</a
-          >
-        </li>
-        <li>
-          <a [href]="base + '#contributi'"
-            ><span class="nav-idx" aria-hidden="true">03.</span>{{ t('nav.contributions') }}</a
-          >
-        </li>
-        <li>
-          <a [href]="base + '#articoli'"
-            ><span class="nav-idx" aria-hidden="true">04.</span>{{ t('nav.articles') }}</a
-          >
-        </li>
-        <li>
-          <a [href]="base + '#contatti'"
-            ><span class="nav-idx" aria-hidden="true">05.</span>{{ t('nav.contacts') }}</a
-          >
-        </li>
-      </ul>
-      <div class="lang-switch font-mono" role="group" [attr.aria-label]="t('nav.langLabel')">
-        <a
-          href="/"
-          (click)="remember('it')"
-          hreflang="it"
-          lang="it"
-          aria-label="it - Italiano"
-          [class.is-active]="lang === 'it'"
-          [attr.aria-current]="lang === 'it' ? 'true' : null"
-          >it</a
+      <div class="section-nav" [appDismissOutside]="menuOpen()" (dismiss)="menuOpen.set(false)">
+        <button
+          type="button"
+          class="menu-toggle"
+          [attr.aria-label]="t('nav.menu')"
+          [attr.aria-expanded]="menuOpen()"
+          aria-controls="section-links"
+          (click)="menuOpen.set(!menuOpen())"
         >
-        <span aria-hidden="true">/</span>
-        <a
-          href="/en/"
-          (click)="remember('en')"
-          hreflang="en"
-          lang="en"
-          aria-label="en - English"
-          [class.is-active]="lang === 'en'"
-          [attr.aria-current]="lang === 'en' ? 'true' : null"
-          >en</a
+          <svg
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            aria-hidden="true"
+          >
+            <path [attr.d]="menuOpen() ? 'M5 5l14 14M19 5L5 19' : 'M3 5.5h18M3 12h18M3 18.5h18'" />
+          </svg>
+        </button>
+        <ul
+          id="section-links"
+          class="nav-links"
+          [class.is-open]="menuOpen()"
+          role="list"
+          appScrollSpy
         >
+          @for (section of sections; track section.id) {
+            <li>
+              <a [href]="base + '#' + section.id" (click)="menuOpen.set(false)">{{
+                t(section.label)
+              }}</a>
+            </li>
+          }
+        </ul>
+      </div>
+      <div class="nav-tools">
+        <div class="lang-switch font-mono" role="group" [attr.aria-label]="t('nav.langLabel')">
+          <a
+            href="/"
+            (click)="remember('it')"
+            hreflang="it"
+            lang="it"
+            aria-label="it - Italiano"
+            [class.is-active]="lang === 'it'"
+            [attr.aria-current]="lang === 'it' ? 'true' : null"
+            >it</a
+          >
+          <span aria-hidden="true">/</span>
+          <a
+            href="/en/"
+            (click)="remember('en')"
+            hreflang="en"
+            lang="en"
+            aria-label="en - English"
+            [class.is-active]="lang === 'en'"
+            [attr.aria-current]="lang === 'en' ? 'true' : null"
+            >en</a
+          >
+        </div>
+        <app-audio-mixer #mixer [appDismissOutside]="mixer.open()" (dismiss)="mixer.close()" />
       </div>
     </nav>
   </header>

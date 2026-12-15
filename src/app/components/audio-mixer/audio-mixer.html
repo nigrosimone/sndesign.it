@@ -1,11 +1,12 @@
 <div class="audio-widget" [class.audio-open]="open()" *transloco="let t">
   <button
+    #audioToggle
     type="button"
     class="audio-fab font-mono"
     [class.is-playing]="audio.playing()"
     [attr.aria-label]="t('audio.toggle')"
     [attr.aria-expanded]="open()"
-    aria-controls="audio-panel"
+    [attr.aria-controls]="open() ? 'audio-panel' : null"
     (click)="togglePanel()"
   >
     <span class="audio-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
@@ -23,7 +24,7 @@
           type="button"
           class="audio-close"
           [attr.aria-label]="t('audio.close')"
-          (click)="close()"
+          (click)="close(); audioToggle.focus()"
         >
           ✕
         </button>
@@ -99,7 +100,7 @@
             [attr.aria-pressed]="audio.pinned()[v.index]"
             [attr.aria-label]="
               t(audio.pinned()[v.index] ? 'audio.unpin' : 'audio.pin', {
-                name: t('audio.voice.' + v.key)
+                name: t('audio.voice.' + v.key),
               })
             "
             (click)="togglePin(v.index)"

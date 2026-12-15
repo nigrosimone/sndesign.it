@@ -1,0 +1,191 @@
+:host {
+  display: contents;
+}
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter: blur(18px);
+  border-bottom: 1px solid var(--line);
+}
+
+.site-nav {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  column-gap: 1.5rem;
+  height: var(--header-h);
+}
+
+.logo {
+  justify-self: start;
+  color: var(--text);
+  font-size: 1.875rem;
+  font-weight: 700;
+  letter-spacing: -0.07em;
+  line-height: 1;
+  text-decoration: none;
+}
+
+.logo-cursor {
+  color: var(--accent);
+}
+
+.nav-links {
+  display: flex;
+  gap: clamp(1.25rem, 3vw, 2.5rem);
+  font-size: 0.975rem;
+  font-weight: 500;
+}
+
+.nav-links a,
+.lang-switch a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.5rem;
+  text-decoration: none;
+  color: var(--text-soft);
+  transition: color 0.2s;
+}
+
+.nav-links a {
+  white-space: nowrap;
+}
+
+.nav-links a.is-current {
+  text-decoration: underline;
+  text-underline-offset: 0.45em;
+}
+
+.nav-tools,
+.lang-switch {
+  display: flex;
+  align-items: center;
+}
+
+.nav-tools {
+  justify-self: end;
+  gap: clamp(0.75rem, 1.5vw, 1.25rem);
+}
+
+.lang-switch {
+  font-size: 0.875rem;
+  text-transform: uppercase;
+  color: var(--line-bright);
+  gap: 0.125rem;
+}
+
+.lang-switch a {
+  min-width: 1.625rem;
+  color: var(--text-dim);
+}
+
+.lang-switch::after {
+  content: '';
+  height: 1.125rem;
+  margin-left: clamp(0.5rem, 1vw, 0.875rem);
+  border-right: 1px solid var(--line-bright);
+}
+
+.nav-links a:is(:hover, :focus-visible, .is-current),
+.lang-switch a:is(:hover, :focus-visible, .is-active),
+.menu-toggle:is(:hover, :focus-visible, [aria-expanded='true']) {
+  color: var(--accent);
+}
+
+.menu-toggle {
+  display: none;
+}
+
+@media (max-width: 930px) {
+  .site-nav {
+    grid-template-columns: 1fr auto auto;
+  }
+}
+
+@media (max-width: 760px) {
+  .site-nav {
+    column-gap: 0.75rem;
+  }
+
+  .section-nav {
+    order: 1;
+  }
+
+  .menu-toggle {
+    display: grid;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.5rem;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--text);
+    cursor: pointer;
+  }
+
+  .nav-links {
+    display: none;
+    position: absolute;
+    inset: 100% 0 auto;
+    max-height: calc(100dvh - var(--header-h));
+    overflow-y: auto;
+    background: var(--bg);
+    border-block: 1px solid var(--line);
+  }
+
+  .nav-links.is-open {
+    display: block;
+  }
+
+  .nav-links a {
+    min-height: 3.25rem;
+    justify-content: start;
+    padding-inline: clamp(1.25rem, 4vw, 2.5rem);
+  }
+
+  .nav-links a:hover {
+    background: var(--bg-elev);
+  }
+}
+
+/* Prerendered navigation must also work without the button handlers. */
+@media (scripting: none) {
+  app-audio-mixer,
+  .lang-switch::after,
+  .menu-toggle {
+    display: none;
+  }
+
+  @media (max-width: 760px) {
+    .site-header {
+      position: static;
+    }
+
+    .site-nav {
+      grid-template-columns: 1fr auto;
+      height: auto;
+      padding-block: 0.5rem;
+    }
+
+    .section-nav {
+      grid-column: 1 / -1;
+    }
+
+    .nav-links {
+      display: flex;
+      position: static;
+      flex-wrap: wrap;
+      gap: 0 1rem;
+      border: 0;
+    }
+
+    .nav-links a {
+      min-height: 2.5rem;
+      padding: 0;
+    }
+  }
+}

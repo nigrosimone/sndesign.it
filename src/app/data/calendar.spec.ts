@@ -31,4 +31,11 @@ describe('layoutCalendar', () => {
     expect(texts('en').slice(-3)).toEqual(['Mon', 'Wed', 'Fri']);
     expect(texts('it').slice(-3)).toEqual(['lun', 'mer', 'ven']);
   });
+
+  it('keeps the last month inside the grid even with only one week to show', () => {
+    const { labels, width } = layoutCalendar({ ...year, from: '2025-09-30' }, 'en');
+    const last = labels.at(-4);
+    expect(last?.text).toBe('Oct');
+    expect(last?.x).toBeLessThanOrEqual(width - 18);
+  });
 });

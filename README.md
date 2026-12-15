@@ -21,7 +21,7 @@ site with a cyber-minimal aesthetic. Successor to [sndesign.it/v3](https://www.s
 - **AI-friendly (WebMCP)** - content is exposed to AI agents through Angular's experimental
   `provideExperimentalWebMcpTools` API and a generated `llms.txt`, alongside an hreflang sitemap
   and schema.org JSON-LD.
-- **CSS-first animations** (glitch, typing, scroll-reveal, count-up) that honor
+- **CSS-first animations** (typing, scroll-reveal, count-up) that honor
   `prefers-reduced-motion`; content stays visible without JS via `@media (scripting: enabled)`.
 - **Strict quality gates** - type-checked ESLint + angular-eslint, Prettier, a Husky pre-commit
   hook, Vitest unit tests and Playwright end-to-end tests.

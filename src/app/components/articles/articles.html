@@ -1,4 +1,9 @@
-<section id="articoli" class="section container" aria-labelledby="articles-title" *transloco="let t">
+<section
+  id="articoli"
+  class="section container"
+  aria-labelledby="articles-title"
+  *transloco="let t"
+>
   <h2 id="articles-title" class="section-title" appReveal>
     <span class="section-idx font-mono" aria-hidden="true">04.</span>
     <span class="sr-only">{{ t('articles.title') }}</span>
@@ -26,8 +31,8 @@
   </ol>
 
   <p class="section-cta font-mono" appReveal>
-    <a class="bracket-link" href="https://dev.to/nigrosimone" target="_blank" rel="noopener">
-      [{{ t('articles.all') }}]
+    <a class="external-link" href="https://dev.to/nigrosimone" target="_blank" rel="noopener">
+      {{ t('articles.all') }}
     </a>
   </p>
 </section>

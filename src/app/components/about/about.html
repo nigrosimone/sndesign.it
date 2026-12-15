@@ -34,7 +34,7 @@
         </h3>
         <ul class="chips" role="list">
           @for (skill of group.skills; track skill) {
-            <li class="chip font-mono">{{ skill }}</li>
+            <li class="chip">{{ skill }}</li>
           }
         </ul>
       </div>
@@ -47,7 +47,7 @@
       </h3>
       <ul class="chips" role="list">
         @for (key of languageKeys; track key) {
-          <li class="chip font-mono">{{ t(key) }}</li>
+          <li class="chip">{{ t(key) }}</li>
         }
       </ul>
     </div>
@@ -76,9 +76,7 @@
       }
     </ol>
     <p class="section-cta font-mono" appReveal>
-      <a class="bracket-link" [href]="cvUrl" target="_blank" rel="noopener"
-        >[{{ t('about.cv') }}]</a
-      >
+      <a class="external-link" [href]="cvUrl" target="_blank" rel="noopener">{{ t('about.cv') }}</a>
     </p>
   </div>
 </section>

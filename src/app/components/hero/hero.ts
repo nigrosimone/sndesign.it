@@ -7,7 +7,6 @@ import { PROFILE, SOCIALS } from '../../data/site-data';
 import { CountUp } from '../../directives/count-up';
 import { PointerFx } from '../../directives/pointer-fx';
 import { Reveal } from '../../directives/reveal';
-import { Scramble } from '../../directives/scramble';
 import { LiveStats } from '../../services/live-stats';
 
 /** GitHub stars or merged pull requests, whichever is higher: the bigger number says more. */
@@ -20,7 +19,7 @@ export function githubStat(stars: number, mergedPrs: number) {
 @Component({
   selector: 'app-hero',
   templateUrl: './hero.html',
-  imports: [CountUp, PointerFx, Reveal, Scramble, TranslocoDirective]
+  imports: [CountUp, PointerFx, Reveal, TranslocoDirective],
 })
 export class Hero {
   private readonly live = inject(LiveStats);
@@ -29,7 +28,9 @@ export class Hero {
 
   // With <base href="/"> fragment-only hrefs would resolve to the Italian home.
   protected readonly base = this.lang === 'en' ? '/en/' : '/';
-  protected readonly socials = SOCIALS;
+  protected readonly socials = SOCIALS.filter(
+    (s) => s.label === 'github' || s.label === 'linkedin',
+  );
   // Generated at build time by scripts/build-cv.mjs.
   protected readonly cvUrl = `/simone-nigro-cv-${this.lang}.pdf`;
   protected readonly stats = computed(() => {

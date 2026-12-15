@@ -1,4 +1,9 @@
-<section id="contributi" class="section container" aria-labelledby="contributions-title" *transloco="let t">
+<section
+  id="contributi"
+  class="section container"
+  aria-labelledby="contributions-title"
+  *transloco="let t"
+>
   <h2 id="contributions-title" class="section-title" appReveal>
     <span class="section-idx font-mono" aria-hidden="true">03.</span>
     <span class="sr-only">{{ t('contributions.title') }}</span>
@@ -21,7 +26,14 @@
           <text class="calendar-label" [attr.x]="l.x" [attr.y]="l.y">{{ l.text }}</text>
         }
         @for (c of calendar.cells; track c.date) {
-          <rect [attr.x]="c.x" [attr.y]="c.y" [attr.width]="cell" [attr.height]="cell" rx="2" [attr.class]="'lv' + c.level" />
+          <rect
+            [attr.x]="c.x"
+            [attr.y]="c.y"
+            [attr.width]="cell"
+            [attr.height]="cell"
+            rx="2"
+            [attr.class]="'lv' + c.level"
+          />
         }
       </svg>
     </div>
@@ -29,26 +41,34 @@
       <span>{{ t('contributions.calendar', { count: calendarTotal }) }}</span>
       <span class="calendar-legend" aria-hidden="true">
         {{ t('contributions.less') }}
-        <i class="lv0"></i><i class="lv1"></i><i class="lv2"></i><i class="lv3"></i><i class="lv4"></i>
+        <i class="lv0"></i><i class="lv1"></i><i class="lv2"></i><i class="lv3"></i
+        ><i class="lv4"></i>
         {{ t('contributions.more') }}
       </span>
     </figcaption>
     @if (tip(); as tip) {
-      <p class="calendar-tip font-mono" aria-hidden="true" [style.left.px]="tip.left" [style.top.px]="tip.top">
+      <p
+        class="calendar-tip font-mono"
+        aria-hidden="true"
+        [style.--tip-x.px]="tip.left"
+        [style.top.px]="tip.top"
+      >
         {{ tip.text }}
       </p>
     }
   </figure>
 
   @for (g of groups; track g.repo) {
-    <div class="contrib-group" appReveal>
-      <h3 class="contrib-head font-mono">
-        <a class="contrib-repo" [href]="g.repoUrl" target="_blank" rel="noopener">{{ g.repo }}</a>
-        <span class="contrib-stars">
-          <span aria-hidden="true">★</span> {{ g.starsFmt
-          }}<span class="sr-only"> {{ t('projects.starsSr') }}</span>
-        </span>
-      </h3>
+    <details class="contrib-group" [attr.open]="$first ? '' : null" appReveal>
+      <summary>
+        <h3 class="contrib-head font-mono">
+          {{ g.repo }}
+          <span class="contrib-stars">
+            <span aria-hidden="true">★</span> {{ g.starsFmt
+            }}<span class="sr-only"> {{ t('projects.starsSr') }}</span>
+          </span>
+        </h3>
+      </summary>
       <ul class="contrib-prs" role="list">
         @for (c of g.prs; track c.url) {
           <li class="contrib-pr">
@@ -57,12 +77,25 @@
           </li>
         }
       </ul>
-    </div>
+      <a
+        class="external-link"
+        [href]="g.repoUrl"
+        target="_blank"
+        rel="noopener"
+        [attr.aria-label]="
+          t('projects.onRegistry', { name: g.repo, registry: 'GitHub' }) +
+          ' (' +
+          t('nav.newTab') +
+          ')'
+        "
+        >GitHub</a
+      >
+    </details>
   }
 
   <p class="section-cta font-mono" appReveal>
-    <a class="bracket-link" [href]="stats.searchUrl" target="_blank" rel="noopener">
-      [{{ t('contributions.all') }}]
+    <a class="external-link" [href]="stats.searchUrl" target="_blank" rel="noopener">
+      {{ t('contributions.all') }}
     </a>
   </p>
 </section>

@@ -16,17 +16,17 @@
   <p appReveal>
     <a class="btn btn-lg font-mono" [href]="'mailto:' + profile.email">{{ profile.email }}</a>
   </p>
-  <ul class="link-row link-row-center font-mono" role="list" appReveal>
+  <ul class="link-row" role="list" appReveal>
     @for (s of socials; track s.label) {
       <li>
         <a
-          class="bracket-link"
+          class="external-link"
           [href]="s.url"
           target="_blank"
           rel="me noopener"
           [attr.aria-label]="s.label + ' - ' + s.name + ' (' + t('nav.newTab') + ')'"
         >
-          [{{ s.label }}]
+          {{ s.name }}
         </a>
       </li>
     }

@@ -8,26 +8,28 @@
     "label": "Main navigation",
     "skip": "Skip to content",
     "logoAria": "SN - back to top",
-    "about": "about",
-    "projects": "projects",
-    "contributions": "contributions",
-    "articles": "articles",
-    "contacts": "contacts",
+    "menu": "Menu",
+    "about": "About",
+    "projects": "Projects",
+    "contributions": "Contributions",
+    "articles": "Articles",
+    "contacts": "Contact",
     "langLabel": "Language",
     "newTab": "new tab"
   },
   "hero": {
     "role": "Full-Stack Developer & Tech Lead",
     "focus": "Angular · Node.js · TypeScript",
-    "claim": "I build open source libraries “nobody asked for but that, apparently, some people use” :)",
+    "claim": "I build open source libraries nobody asked for but that, apparently, some people use.",
     "meta": "Avellino, Italy · ACCA software S.p.A.",
     "cta": "Explore the projects",
+    "cv": "Résumé",
     "stats": {
-      "downloads": "downloads / month",
+      "downloads": "Monthly downloads",
       "stars": "GitHub stars",
-      "prs": "merged PRs",
-      "packages": "npm and Packagist packages",
-      "years": "years of experience"
+      "prs": "Merged pull requests",
+      "packages": "Published packages",
+      "years": "Years of experience"
     }
   },
   "about": {
@@ -48,7 +50,7 @@
     },
     "experience": "Experience",
     "present": "present",
-    "cv": "download the cv (pdf)",
+    "cv": "Download my résumé (PDF)",
     "jobs": {
       "acca": {
         "role": "Full-Stack Developer and Tech Lead",
@@ -83,9 +85,9 @@
     "downloadsSr": "downloads per month",
     "perMonth": "/month",
     "onRegistry": "{{name}} on {{registry}}",
-    "site": "site",
+    "site": "Website",
     "siteSr": "{{name}} website",
-    "all": "all repositories on github",
+    "all": "All repositories on GitHub",
     "desc": {
       "ng-http-caching": "Cache for HTTP requests in Angular applications.",
       "ng-let": "Structural directive to declare local variables in HTML templates.",
@@ -106,7 +108,7 @@
   "contributions": {
     "title": "Contributions",
     "sub": "{{count}} merged pull requests in {{repos}} projects.",
-    "all": "all pull requests on github",
+    "all": "All pull requests on GitHub",
     "calendar": "{{count}} contributions on GitHub in the last year.",
     "day": "{{count}} contributions on {{date}}",
     "dayOne": "1 contribution on {{date}}",
@@ -117,7 +119,7 @@
     "title": "Articles",
     "sub": "I write about Angular, Node.js and web performance on DEV Community.",
     "min": "min",
-    "all": "all articles on dev.to"
+    "all": "All articles on DEV Community"
   },
   "contact": {
     "title": "Contacts",

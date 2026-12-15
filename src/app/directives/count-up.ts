@@ -50,7 +50,7 @@ export class CountUp {
         this.settle();
         return;
       }
-      this.render(0, this.countUpSuffix());
+      // Keep the prerendered value until the counter actually enters the viewport.
       this.observer = new IntersectionObserver(
         (entries) => {
           if (entries.some((e) => e.isIntersecting)) {

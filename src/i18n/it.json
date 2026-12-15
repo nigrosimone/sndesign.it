@@ -8,26 +8,28 @@
     "label": "Navigazione principale",
     "skip": "Salta al contenuto",
     "logoAria": "SN - torna all'inizio",
-    "about": "chi sono",
-    "projects": "progetti",
-    "contributions": "contributi",
-    "articles": "articoli",
-    "contacts": "contatti",
+    "menu": "Menu",
+    "about": "Chi sono",
+    "projects": "Progetti",
+    "contributions": "Contributi",
+    "articles": "Articoli",
+    "contacts": "Contatti",
     "langLabel": "Lingua",
     "newTab": "nuova scheda"
   },
   "hero": {
     "role": "Full-Stack Developer & Tech Lead",
     "focus": "Angular · Node.js · TypeScript",
-    "claim": "Costruisco librerie open source «che nessuno ha chiesto ma che, a quanto pare, qualcuno usa» :)",
+    "claim": "Costruisco librerie open source che nessuno ha chiesto ma che, a quanto pare, qualcuno usa.",
     "meta": "Avellino, Italia · ACCA software S.p.A.",
     "cta": "Esplora i progetti",
+    "cv": "Curriculum",
     "stats": {
-      "downloads": "download / mese",
-      "stars": "stelle su GitHub",
-      "prs": "PR mergiate",
-      "packages": "pacchetti npm e Packagist",
-      "years": "anni di esperienza"
+      "downloads": "Download al mese",
+      "stars": "Stelle su GitHub",
+      "prs": "Pull request accettate",
+      "packages": "Pacchetti pubblicati",
+      "years": "Anni di esperienza"
     }
   },
   "about": {
@@ -48,7 +50,7 @@
     },
     "experience": "Esperienza",
     "present": "oggi",
-    "cv": "scarica il curriculum (pdf)",
+    "cv": "Scarica il curriculum (PDF)",
     "jobs": {
       "acca": {
         "role": "Full-Stack Developer e Tech Lead",
@@ -83,9 +85,9 @@
     "downloadsSr": "download al mese",
     "perMonth": "/mese",
     "onRegistry": "{{name}} su {{registry}}",
-    "site": "sito",
+    "site": "Sito",
     "siteSr": "sito di {{name}}",
-    "all": "tutti i repository su github",
+    "all": "Tutti i repository su GitHub",
     "desc": {
       "ng-http-caching": "Cache per le richieste HTTP nelle applicazioni Angular.",
       "ng-let": "Direttiva strutturale per dichiarare variabili locali nei template HTML.",
@@ -105,8 +107,8 @@
   },
   "contributions": {
     "title": "Contributi",
-    "sub": "{{count}} pull request mergiate in {{repos}} progetti.",
-    "all": "tutte le pull request su github",
+    "sub": "{{count}} pull request accettate in {{repos}} progetti.",
+    "all": "Tutte le pull request su GitHub",
     "calendar": "{{count}} contributi su GitHub nell'ultimo anno.",
     "day": "{{count}} contributi il {{date}}",
     "dayOne": "1 contributo il {{date}}",
@@ -117,7 +119,7 @@
     "title": "Articoli",
     "sub": "Scrivo di Angular, Node.js e web performance su DEV Community.",
     "min": "min",
-    "all": "tutti gli articoli su dev.to"
+    "all": "Tutti gli articoli su DEV Community"
   },
   "contact": {
     "title": "Contatti",

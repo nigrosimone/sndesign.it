@@ -26,7 +26,41 @@ test('content is visible without JavaScript (SSG)', async ({ browser }) => {
   await page.goto('http://127.0.0.1:4321/');
   await expect(page.locator('h1')).toHaveText('Simone Nigro');
   await expect(page.locator('#progetti article.card').first()).toBeVisible();
+  await page.setViewportSize({ width: 360, height: 800 });
+  await expect(page.locator('.nav-links a[href$="#progetti"]')).toBeVisible();
+  await expect(page.locator('.menu-toggle')).toBeHidden();
+  const firstGroup = page.locator('.contrib-group').first();
+  await firstGroup.locator('summary').click();
+  await expect(firstGroup.locator('.contrib-prs')).toBeHidden();
+  await firstGroup.locator('summary').click();
+  await expect(firstGroup.locator('.contrib-prs')).toBeVisible();
   await context.close();
+});
+
+test('mobile menu, audio controls and CV work on the English page', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 800 });
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/en/');
+  await expect(page.getByRole('link', { name: /Résumé/ })).toHaveAttribute(
+    'href',
+    '/simone-nigro-cv-en.pdf',
+  );
+  const menu = page.locator('.menu-toggle');
+  const mixer = page.locator('.audio-fab');
+  await menu.click();
+  await expect(menu).toHaveAttribute('aria-expanded', 'true');
+  await mixer.click();
+  await expect(menu).toHaveAttribute('aria-expanded', 'false');
+  await expect(page.locator('.audio-panel')).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(mixer).toBeFocused();
+  await expect(page.locator('.audio-panel')).toBeHidden();
+  await menu.click();
+  await page.locator('.nav-links a[href$="#progetti"]').click();
+  await expect(menu).toHaveAttribute('aria-expanded', 'false');
+  await expect(page.locator('#progetti')).toBeInViewport();
+  await expect(page).toHaveURL(/\/en\/?#progetti$/);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(360);
 });
 
 test('navigation anchor scrolls to the projects section with n cards', async ({ page }) => {

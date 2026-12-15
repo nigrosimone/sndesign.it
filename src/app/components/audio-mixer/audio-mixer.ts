@@ -1,16 +1,9 @@
-import {
-  Component,
-  DOCUMENT,
-  DestroyRef,
-  afterNextRender,
-  inject,
-  signal,
-} from '@angular/core';
+import { Component, DOCUMENT, DestroyRef, afterNextRender, inject, signal } from '@angular/core';
 import { TranslocoDirective } from '@jsverse/transloco';
 import { AmbientAudio, VOICE_KEYS } from '../../services/ambient-audio';
 
 /**
- * Floating widget driving the generative audio engine ({@link AmbientAudio}):
+ * Header panel driving the generative audio engine ({@link AmbientAudio}):
  * play/pause, volume, mix "movement" and one slider per voice. Off by default;
  * choice and levels are persisted. If the music was on last visit it resumes on
  * the first user gesture, since browsers forbid autoplay.
@@ -25,7 +18,7 @@ export class AudioMixer {
   private readonly destroyRef = inject(DestroyRef);
   private readonly doc = inject(DOCUMENT);
 
-  protected readonly open = signal(false);
+  readonly open = signal(false);
   protected readonly voices = VOICE_KEYS.map((key, index) => ({ key, index }));
 
   constructor() {
@@ -44,7 +37,7 @@ export class AudioMixer {
     this.audio.setVisualize(open);
   }
 
-  protected close(): void {
+  close(): void {
     this.open.set(false);
     this.audio.setVisualize(false);
   }

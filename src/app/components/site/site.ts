@@ -1,10 +1,4 @@
-import {
-  Component,
-  DOCUMENT,
-  VERSION,
-  afterNextRender,
-  inject,
-} from '@angular/core';
+import { Component, DOCUMENT, VERSION, afterNextRender, inject } from '@angular/core';
 import { Meta, Title } from '@angular/platform-browser';
 import { ActivatedRoute } from '@angular/router';
 import { TranslocoDirective, TranslocoService } from '@jsverse/transloco';
@@ -20,7 +14,6 @@ import { GridWarp } from '../../directives/grid-warp';
 import { MatrixRain } from '../../directives/matrix-rain';
 import { About } from '../about/about';
 import { Articles } from '../articles/articles';
-import { AudioMixer } from '../audio-mixer/audio-mixer';
 import { Contact } from '../contact/contact';
 import { Contributions } from '../contributions/contributions';
 import { Header } from '../header/header';
@@ -47,7 +40,18 @@ const META = {
 @Component({
   selector: 'app-site',
   templateUrl: './site.html',
-  imports: [GridWarp, MatrixRain, Header, Hero, About, Projects, Contributions, Articles, Contact, AudioMixer, TranslocoDirective]
+  imports: [
+    GridWarp,
+    MatrixRain,
+    Header,
+    Hero,
+    About,
+    Projects,
+    Contributions,
+    Articles,
+    Contact,
+    TranslocoDirective,
+  ],
 })
 export class Site {
   private readonly route = inject(ActivatedRoute);

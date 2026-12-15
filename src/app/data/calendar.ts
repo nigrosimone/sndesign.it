@@ -65,8 +65,14 @@ export function layoutCalendar(cal: ContributionCalendar, lang: Lang): CalendarL
     text: dayFmt.format(Date.UTC(2024, 0, row)),
   }));
 
+  const width = LEFT + weeks * STEP - (STEP - CELL);
+  // When the month starts in the final column, align the label to the right edge.
+  const lastMonth = months.at(-1);
+  if (lastMonth) {
+    lastMonth.x = Math.max(LEFT, Math.min(lastMonth.x, width - 18));
+  }
   return {
-    width: LEFT + weeks * STEP - (STEP - CELL),
+    width,
     height: TOP + 7 * STEP - (STEP - CELL),
     cells,
     labels: [...months, ...weekdays],
