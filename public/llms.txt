@@ -39,8 +39,8 @@
 - [stream: run a replaced write() in the flowing pipe](https://github.com/nodejs/node/pull/66596) su [nodejs/node](https://github.com/nodejs/node) (122.595 stelle)
 - [src: skip the async id stack when nobody sees it](https://github.com/nodejs/node/pull/66511) su [nodejs/node](https://github.com/nodejs/node) (122.595 stelle)
 - [src: do not shrink async resources on every pop](https://github.com/nodejs/node/pull/66344) su [nodejs/node](https://github.com/nodejs/node) (122.595 stelle)
-- [perf(core): tree-shake TransferState from resources without hydration](https://github.com/angular/angular/pull/72241) su [angular/angular](https://github.com/angular/angular) (101.603 stelle)
-- [refactor(core): make the animate.enter and animate.leave runtime tree-shakable](https://github.com/angular/angular/pull/70991) su [angular/angular](https://github.com/angular/angular) (101.603 stelle)
+- [perf(core): tree-shake TransferState from resources without hydration](https://github.com/angular/angular/pull/72241) su [angular/angular](https://github.com/angular/angular) (101.604 stelle)
+- [refactor(core): make the animate.enter and animate.leave runtime tree-shakable](https://github.com/angular/angular/pull/70991) su [angular/angular](https://github.com/angular/angular) (101.604 stelle)
 - [Stop reading frames after a dropped PONG ended the socket](https://github.com/uNetworking/uWebSockets/pull/1972) su [uNetworking/uWebSockets](https://github.com/uNetworking/uWebSockets) (19.039 stelle)
 - [Accept the asterisk form for OPTIONS](https://github.com/uNetworking/uWebSockets/pull/1952) su [uNetworking/uWebSockets](https://github.com/uNetworking/uWebSockets) (19.039 stelle)
 - [Answer 400 to a request target that is not visible ASCII](https://github.com/uNetworking/uWebSockets/pull/1951) su [uNetworking/uWebSockets](https://github.com/uNetworking/uWebSockets) (19.039 stelle)
@@ -78,6 +78,7 @@
 - [fix: uws exclusive port](https://github.com/dimdenGD/ultimate-express/pull/305) su [dimdenGD/ultimate-express](https://github.com/dimdenGD/ultimate-express) (1110 stelle)
 - [perf: replace arrays with Set](https://github.com/dimdenGD/ultimate-express/pull/296) su [dimdenGD/ultimate-express](https://github.com/dimdenGD/ultimate-express) (1110 stelle)
 - Totale: [485 pull request mergiate](https://github.com/search?type=pullrequests&q=is%3Apr%20is%3Amerged%20author%3Anigrosimone%20-user%3Anigrosimone) in 46 repository di altri
+- [GitRanks](https://gitranks.com/profile/nigrosimone): #33.928 al mondo e #230 in Italia per contributi open source
 
 ## Collegamenti
 

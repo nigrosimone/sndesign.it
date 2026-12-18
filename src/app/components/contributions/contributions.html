@@ -11,6 +11,9 @@
   </h2>
   <p class="section-sub" appReveal>
     {{ t('contributions.sub', { count: stats.mergedPullRequests, repos: stats.repos }) }}
+    <a [href]="stats.gitranks.url" target="_blank" rel="noopener">{{
+      t('contributions.rank', { world: worldRank, country: stats.gitranks.countryRank })
+    }}</a>.
   </p>
 
   <figure class="calendar" appReveal>

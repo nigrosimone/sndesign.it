@@ -56,6 +56,13 @@ const HIDDEN_PULL_REQUESTS = new Set([
 // PR chiuse ma integrate dai maintainer (es. commit-queue di Node.js): per GitHub non sono mergiate.
 const LANDED_PULL_REQUESTS = ['nodejs/node#66316'];
 
+// Contributor Rank di GitRanks: il profilo è dietro Cloudflare e non c'è API, va aggiornato a mano.
+const GITRANKS = {
+  worldRank: 33928,
+  countryRank: 230,
+  url: `https://gitranks.com/profile/${GITHUB_USER}`,
+};
+
 async function fetchJson(url) {
   const headers = { accept: 'application/json' };
   // In CI il GITHUB_TOKEN alza i limiti, e va mandato solo alle API GitHub.
@@ -283,6 +290,7 @@ const contributionStats = {
   mergedPullRequests: mergedPrsTotal + LANDED_PULL_REQUESTS.length,
   repos: prsByRepo.size,
   searchUrl: `https://github.com/search?type=pullrequests&q=${encodeURIComponent(prQuery)}`,
+  gitranks: GITRANKS,
 };
 
 // Livelli come stringa (una cifra al giorno) e conteggi come array di numeri: restano compatti.
@@ -380,6 +388,7 @@ ${projects.map(projectLine).join('\n')}
 
 ${contributions.map(contributionLine).join('\n')}
 - Totale: [${contributionStats.mergedPullRequests} pull request mergiate](${contributionStats.searchUrl}) in ${contributionStats.repos} repository di altri
+- [GitRanks](${GITRANKS.url}): #${fmt(GITRANKS.worldRank)} al mondo e #${GITRANKS.countryRank} in Italia per contributi open source
 
 ## Collegamenti
 

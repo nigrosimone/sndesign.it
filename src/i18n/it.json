@@ -109,6 +109,7 @@
     "title": "Contributi",
     "sub": "{{count}} pull request accettate in {{repos}} progetti.",
     "all": "Tutte le pull request su GitHub",
+    "rank": "#{{world}} al mondo e #{{country}} in Italia per contributi open source su GitRanks",
     "calendar": "{{count}} contributi su GitHub nell'ultimo anno.",
     "day": "{{count}} contributi il {{date}}",
     "dayOne": "1 contributo il {{date}}",
