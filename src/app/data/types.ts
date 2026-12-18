@@ -49,8 +49,6 @@ export interface ContributionStats {
   mergedPullRequests: number;
   repos: number;
   searchUrl: string;
-  /** GitRanks Contributor Rank, updated by hand. */
-  gitranks: { worldRank: number; countryRank: number; url: string };
 }
 
 /** GitHub contribution calendar of the last year, one entry per day starting from `from`. */

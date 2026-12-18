@@ -60,7 +60,7 @@ export const CONTRIBUTIONS: readonly Contribution[] = [
   {
     repo: 'angular/angular',
     repoUrl: 'https://github.com/angular/angular',
-    stars: 101604,
+    stars: 101605,
     number: 72241,
     title: 'perf(core): tree-shake TransferState from resources without hydration',
     url: 'https://github.com/angular/angular/pull/72241',
@@ -69,7 +69,7 @@ export const CONTRIBUTIONS: readonly Contribution[] = [
   {
     repo: 'angular/angular',
     repoUrl: 'https://github.com/angular/angular',
-    stars: 101604,
+    stars: 101605,
     number: 70991,
     title: 'refactor(core): make the animate.enter and animate.leave runtime tree-shakable',
     url: 'https://github.com/angular/angular/pull/70991',
@@ -407,16 +407,11 @@ export const CONTRIBUTION_STATS: ContributionStats = {
   repos: 46,
   searchUrl:
     'https://github.com/search?type=pullrequests&q=is%3Apr%20is%3Amerged%20author%3Anigrosimone%20-user%3Anigrosimone',
-  gitranks: {
-    worldRank: 33928,
-    countryRank: 230,
-    url: 'https://gitranks.com/profile/nigrosimone',
-  },
 };
 
 export const CONTRIBUTION_CALENDAR: ContributionCalendar = {
   from: '2025-12-14',
-  total: 3016,
+  total: 3017,
   levels:
     '1000001000011011110111111001000101111110110101100111111120100000001000100010000111011011111101000121001111000100100111110000110100100010001100100000000000100101000001000010111200101000000111110000110001000010010000001112121440011142322222111211421121111111110111211211112212111111211111111111111101121111111111111011111111111111111111110111102111111111111001131100001111',
   counts: [
@@ -432,6 +427,6 @@ export const CONTRIBUTION_CALENDAR: ContributionCalendar = {
     30, 37, 14, 35, 13, 16, 12, 6, 8, 15, 31, 8, 8, 9, 11, 10, 7, 6, 7, 7, 8, 11, 8, 9, 9, 1, 0, 19,
     20, 47, 7, 6, 1, 12, 15, 6, 3, 19, 18, 5, 9, 14, 2, 0, 1, 16, 6, 11, 7, 4, 2, 16, 13, 11, 11, 3,
     13, 8, 10, 10, 14, 8, 13, 12, 24, 12, 0, 5, 10, 8, 1, 0, 26, 17, 17, 1, 12, 13, 10, 13, 1, 3, 3,
-    7, 4, 0, 0, 14, 9, 62, 2, 1, 0, 0, 0, 0, 13, 5, 10, 9,
+    7, 4, 0, 0, 14, 9, 62, 2, 1, 0, 0, 0, 0, 13, 5, 10, 10,
   ],
 };

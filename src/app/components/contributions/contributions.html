@@ -11,9 +11,16 @@
   </h2>
   <p class="section-sub" appReveal>
     {{ t('contributions.sub', { count: stats.mergedPullRequests, repos: stats.repos }) }}
-    <a [href]="stats.gitranks.url" target="_blank" rel="noopener">{{
-      t('contributions.rank', { world: worldRank, country: stats.gitranks.countryRank })
-    }}</a>.
+    <!-- Badge di GitRanks: il rank si aggiorna da solo, il profilo non ha API. -->
+    <a class="gitranks" href="https://gitranks.com/profile/nigrosimone" target="_blank" rel="noopener">
+      <img
+        src="https://gitranks.com/badge/user/nigrosimone/rank.svg?by=contributions&theme=dark"
+        [alt]="t('contributions.rank')"
+        width="200"
+        height="20"
+        loading="lazy"
+      />
+    </a>
   </p>
 
   <figure class="calendar" appReveal>

@@ -26,7 +26,6 @@ export class Contributions {
   private readonly lang = this.transloco.getActiveLang() as Lang;
 
   protected readonly stats = CONTRIBUTION_STATS;
-  protected readonly worldRank = formatNumber(CONTRIBUTION_STATS.gitranks.worldRank, this.lang);
   // One block per repo (already sorted by stars), so the stars are shown once.
   protected readonly groups = byRepo(CONTRIBUTIONS).map((prs) => ({
     repo: prs[0].repo,

@@ -109,7 +109,7 @@
     "title": "Contributions",
     "sub": "{{count}} merged pull requests in {{repos}} projects.",
     "all": "All pull requests on GitHub",
-    "rank": "#{{world}} worldwide and #{{country}} in Italy for open source contributions on GitRanks",
+    "rank": "GitRanks ranking for open source contributions",
     "calendar": "{{count}} contributions on GitHub in the last year.",
     "day": "{{count}} contributions on {{date}}",
     "dayOne": "1 contribution on {{date}}",
