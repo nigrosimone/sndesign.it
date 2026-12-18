@@ -1,4 +1,4 @@
-// Articoli pubblicati su https://dev.to/nigrosimone (API pubblica dev.to, 08/12/2026).
+// Articoli pubblicati su https://dev.to/nigrosimone (API pubblica dev.to, 18/12/2026).
 // Per aggiornarli: npm run update-data (rigenera questo file).
 import type { Article } from './types';
 
@@ -17,7 +17,7 @@ export const ARTICLES: readonly Article[] = [
     date: '2026-09-05',
     readingMinutes: 1,
     tags: ['ai', 'claude', 'openai', 'anthropic'],
-    reactions: 2,
+    reactions: 3,
   },
   {
     title: 'Fulmine.js: the drop-in Express 5 replacement, up to 20x faster by changing one line',
