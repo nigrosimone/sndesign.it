@@ -4,23 +4,36 @@
   aria-labelledby="articles-title"
   *transloco="let t"
 >
-  <h2 id="articles-title" class="section-title" appReveal>
-    <span class="section-idx font-mono" aria-hidden="true">04.</span>
-    <span class="sr-only">{{ t('articles.title') }}</span>
-    <span appScramble aria-hidden="true">{{ t('articles.title') }}</span>
-  </h2>
+  <div class="section-heading" appReveal>
+    <h2 id="articles-title" class="section-title">
+      <span class="section-idx font-mono" aria-hidden="true">04.</span>
+      <span class="sr-only">{{ t('articles.title') }}</span>
+      <span appScramble aria-hidden="true">{{ t('articles.title') }}</span>
+    </h2>
+    <a class="external-link" href="https://dev.to/nigrosimone" target="_blank" rel="noopener">
+      {{ t('articles.all') }}
+    </a>
+  </div>
   <p class="section-sub" appReveal>{{ t('articles.sub') }}</p>
 
   <ol class="articles" role="list">
     @for (a of articles; track a.url; let i = $index) {
       <li [appReveal]="i * 60">
         <article class="article-row">
+          <p class="article-meta font-mono">
+            <time [attr.datetime]="a.date">{{ a.dateFmt }}</time>
+            <span class="reading-time">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="12" r="9" />
+                <path d="M12 7v5l3 2" />
+              </svg>
+              {{ a.readingMinutes }} {{ t('articles.min') }}
+            </span>
+          </p>
           <h3 class="article-title">
             <a [href]="a.url" target="_blank" rel="noopener">{{ a.title }}</a>
           </h3>
-          <p class="article-meta font-mono">
-            <time [attr.datetime]="a.date">{{ a.dateFmt }}</time>
-            <span aria-hidden="true">·</span> {{ a.readingMinutes }} {{ t('articles.min') }}
+          <p class="article-tags font-mono">
             @for (tag of a.tags; track tag) {
               <span class="article-tag">#{{ tag }}</span>
             }
@@ -29,10 +42,4 @@
       </li>
     }
   </ol>
-
-  <p class="section-cta font-mono" appReveal>
-    <a class="external-link" href="https://dev.to/nigrosimone" target="_blank" rel="noopener">
-      {{ t('articles.all') }}
-    </a>
-  </p>
 </section>

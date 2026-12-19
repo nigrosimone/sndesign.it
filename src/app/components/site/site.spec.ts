@@ -3,6 +3,7 @@ import { Title } from '@angular/platform-browser';
 import { ActivatedRoute, provideRouter } from '@angular/router';
 import { provideLiveStatsStub, provideTranslocoTesting } from '../../testing';
 import { CONTRIBUTIONS } from '../../data/contributions';
+import { PROJECTS } from '../../data/open-source';
 import { Contributions } from '../contributions/contributions';
 import { Projects } from '../projects/projects';
 import { Site } from './site';
@@ -43,7 +44,7 @@ describe('Site', () => {
 });
 
 describe('Projects', () => {
-  it('renders all ten project cards', async () => {
+  it('renders all projects in order with covers on the first three', async () => {
     await TestBed.configureTestingModule({
       imports: [Projects],
       providers: [provideTranslocoTesting(), provideLiveStatsStub()],
@@ -52,12 +53,31 @@ describe('Projects', () => {
     await fixture.whenStable();
     fixture.detectChanges();
     const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelectorAll('article.card').length).toBeGreaterThan(0);
+    const cards = [...compiled.querySelectorAll('article.card')];
+    expect(cards.map((card) => card.querySelector('h3')?.textContent.trim())).toEqual(
+      PROJECTS.map((project) => project.name),
+    );
+    cards.forEach((card, index) => {
+      expect(card.querySelector('img') !== null).toBe(index < 3);
+    });
     expect(compiled.textContent).not.toContain('projects.desc.');
   });
 });
 
 describe('Contributions', () => {
+  it('keeps the profile link when the live GitRanks badge fails to load', async () => {
+    const fixture = await setup('en');
+    const compiled = fixture.nativeElement as HTMLElement;
+    const link = compiled.querySelector<HTMLAnchorElement>('.gitranks');
+    const image = link?.querySelector('img');
+    expect(image).toBeTruthy();
+    image?.dispatchEvent(new Event('error'));
+    fixture.detectChanges();
+    expect(link?.querySelector('img')).toBeNull();
+    expect(link?.textContent).toContain('GitRanks');
+    expect(link?.href).toBe('https://gitranks.com/profile/nigrosimone');
+  });
+
   it('renders a row for each pull request', async () => {
     await TestBed.configureTestingModule({
       imports: [Contributions],
@@ -68,7 +88,9 @@ describe('Contributions', () => {
     fixture.detectChanges();
     const compiled = fixture.nativeElement as HTMLElement;
     expect(compiled.querySelectorAll('.contrib-pr').length).toBe(CONTRIBUTIONS.length);
-    expect(compiled.querySelector('.contrib-pr a')?.getAttribute('href')).toBe(CONTRIBUTIONS[0]?.url);
+    expect(compiled.querySelector('.contrib-pr a')?.getAttribute('href')).toBe(
+      CONTRIBUTIONS[0]?.url,
+    );
     // One heading per repo: the stars are not repeated on every pull request.
     expect(compiled.querySelectorAll('.contrib-head').length).toBe(
       new Set(CONTRIBUTIONS.map((c) => c.repo)).size,

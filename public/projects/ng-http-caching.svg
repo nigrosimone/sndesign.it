@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 150" fill="none" stroke-linejoin="round">
+  <defs>
+    <pattern id="grid" width="32" height="16" x="8" y="11" patternUnits="userSpaceOnUse">
+      <path d="M0 0 32 16M0 16 32 0" stroke="white" stroke-width=".6"/>
+    </pattern>
+    <mask id="lattice"><path fill="url(#grid)" d="M0 0H400V150H0Z"/></mask>
+    <radialGradient id="glow">
+      <stop stop-color="#229cff" stop-opacity=".36"/>
+      <stop offset="1" stop-color="#229cff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="rim" x2=".84" y2="1">
+      <stop stop-color="#c4f9ff"/>
+      <stop offset=".48" stop-color="#58cdff"/>
+      <stop offset="1" stop-color="#387fff"/>
+    </linearGradient>
+    <linearGradient id="surface" x2=".65" y2="1">
+      <stop stop-color="#228ae4"/>
+      <stop offset=".6" stop-color="#104889"/>
+      <stop offset="1" stop-color="#122852"/>
+    </linearGradient>
+    <pattern id="mesh" patternUnits="userSpaceOnUse" width="16" height="8" x="4" y="2">
+      <path d="M0 0 16 8M0 8 16 0" stroke="#77dcff" stroke-width=".6"/>
+    </pattern>
+    <path id="tile" d="M0-34 68 0 0 34-68 0Z"/>
+    <g id="layer">
+      <path d="M-68 0V6L0 40 68 6V0" fill="#061a3a" stroke="#347dea"/>
+      <path d="M-68 3 0 37 68 3M0 34V40M-68 0V6M68 0V6" stroke="#46baff" stroke-width=".7"/>
+      <use href="#tile" fill="url(#surface)" stroke="url(#rim)" stroke-width="1.4"/>
+      <use href="#tile" fill="url(#mesh)"/>
+      <path d="M-60-4 0-34 60-4" stroke="#bcefff" stroke-width="1.1"/>
+      <g fill="#e1ffff">
+        <circle cx="-68" r="1.5"/>
+        <circle cx="68" r="1.5"/>
+        <circle cy="34" r="1.5"/>
+      </g>
+    </g>
+  </defs>
+  <g fill="url(#glow)">
+    <ellipse cx="200" cy="75" rx="190" ry="76" mask="url(#lattice)"/>
+    <ellipse cx="200" cy="75" rx="105" ry="73" opacity=".58"/>
+    <ellipse cx="200" cy="129" rx="70" ry="13" opacity=".55"/>
+  </g>
+  <g stroke="#58cdff" stroke-width=".8">
+    <path d="M132 20v108M268 20v108M76 95 200 33 324 95" stroke-dasharray="3 5" opacity=".38"/>
+    <path d="M84 35h8m-4-4v8m220 76h8m-4-4v8M308 35h8m-4-4v8M84 115h8m-4-4v8" opacity=".55"/>
+  </g>
+  <use href="#layer" x="200" y="94" opacity=".78"/>
+  <use href="#layer" x="200" y="71" opacity=".94"/>
+  <use href="#layer" x="200" y="48"/>
+  <g fill="#e0fcff">
+    <circle cx="200" cy="14" r="1.8"/>
+    <circle cx="172" cy="58" r="1.3"/>
+    <circle cx="224" cy="32" r="1.3"/>
+  </g>
+</svg>

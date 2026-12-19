@@ -4,26 +4,45 @@
   aria-labelledby="contributions-title"
   *transloco="let t"
 >
-  <h2 id="contributions-title" class="section-title" appReveal>
-    <span class="section-idx font-mono" aria-hidden="true">03.</span>
-    <span class="sr-only">{{ t('contributions.title') }}</span>
-    <span appScramble aria-hidden="true">{{ t('contributions.title') }}</span>
-  </h2>
+  <div class="section-heading" appReveal>
+    <h2 id="contributions-title" class="section-title">
+      <span class="section-idx font-mono" aria-hidden="true">03.</span>
+      <span class="sr-only">{{ t('contributions.title') }}</span>
+      <span appScramble aria-hidden="true">{{ t('contributions.title') }}</span>
+    </h2>
+    <a class="external-link" [href]="stats.searchUrl" target="_blank" rel="noopener">
+      {{ t('contributions.all') }}
+    </a>
+  </div>
   <p class="section-sub" appReveal>
     {{ t('contributions.sub', { count: stats.mergedPullRequests, repos: stats.repos }) }}
-    <!-- Badge di GitRanks: il rank si aggiorna da solo, il profilo non ha API. -->
-    <a class="gitranks" href="https://gitranks.com/profile/nigrosimone" target="_blank" rel="noopener">
-      <img
-        src="https://gitranks.com/badge/user/nigrosimone/rank.svg?by=contributions&theme=dark"
-        [alt]="t('contributions.rank')"
-        width="200"
-        height="20"
-        loading="lazy"
-      />
-    </a>
   </p>
 
   <figure class="calendar" appReveal>
+    <figcaption class="calendar-head">
+      <span>{{ t('contributions.calendar', { count: calendarTotal }) }}</span>
+      <!-- Badge di GitRanks: il rank si aggiorna da solo, il profilo non ha API. -->
+      <a
+        class="gitranks"
+        href="https://gitranks.com/profile/nigrosimone"
+        target="_blank"
+        rel="noopener"
+        [attr.aria-label]="t('contributions.rank')"
+      >
+        @if (rankUnavailable()) {
+          <span class="external-link">GitRanks</span>
+        } @else {
+          <img
+            src="https://gitranks.com/badge/user/nigrosimone/rank.svg?by=contributions&theme=dark"
+            alt="GitRanks"
+            width="200"
+            height="20"
+            loading="lazy"
+            (error)="rankUnavailable.set(true)"
+          />
+        }
+      </a>
+    </figcaption>
     <div class="calendar-scroll">
       <svg
         class="calendar-svg"
@@ -47,15 +66,12 @@
         }
       </svg>
     </div>
-    <figcaption class="calendar-foot font-mono">
-      <span>{{ t('contributions.calendar', { count: calendarTotal }) }}</span>
-      <span class="calendar-legend" aria-hidden="true">
-        {{ t('contributions.less') }}
-        <i class="lv0"></i><i class="lv1"></i><i class="lv2"></i><i class="lv3"></i
-        ><i class="lv4"></i>
-        {{ t('contributions.more') }}
-      </span>
-    </figcaption>
+    <div class="calendar-legend font-mono" aria-hidden="true">
+      {{ t('contributions.less') }}
+      <i class="lv0"></i><i class="lv1"></i><i class="lv2"></i><i class="lv3"></i
+      ><i class="lv4"></i>
+      {{ t('contributions.more') }}
+    </div>
     @if (tip(); as tip) {
       <p
         class="calendar-tip font-mono"
@@ -83,7 +99,15 @@
       <ul class="contrib-prs" role="list">
         @for (c of g.prs; track c.url) {
           <li class="contrib-pr">
-            <a [href]="c.url" target="_blank" rel="noopener">{{ c.title }}</a>
+            <a [href]="c.url" target="_blank" rel="noopener">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="6" cy="5" r="2.5" />
+                <circle cx="6" cy="19" r="2.5" />
+                <circle cx="18" cy="12" r="2.5" />
+                <path d="M6 7.5v9M6 7.5c0 3 3 4.5 9.5 4.5" />
+              </svg>
+              {{ c.title }}
+            </a>
             <span class="font-mono">#{{ c.number }}</span>
           </li>
         }
@@ -103,10 +127,4 @@
       >
     </details>
   }
-
-  <p class="section-cta font-mono" appReveal>
-    <a class="external-link" [href]="stats.searchUrl" target="_blank" rel="noopener">
-      {{ t('contributions.all') }}
-    </a>
-  </p>
 </section>

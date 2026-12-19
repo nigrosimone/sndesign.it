@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 150" fill="none" stroke-linejoin="round">
+  <defs>
+    <pattern id="grid" width="32" height="16" x="8" y="11" patternUnits="userSpaceOnUse">
+      <path d="M0 0 32 16M0 16 32 0" stroke="white" stroke-width=".6"/>
+    </pattern>
+    <mask id="lattice"><path fill="url(#grid)" d="M0 0H400V150H0Z"/></mask>
+    <radialGradient id="glow">
+      <stop stop-color="#8566ff" stop-opacity=".36"/>
+      <stop offset="1" stop-color="#8566ff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="rim" x2=".84" y2="1">
+      <stop stop-color="#eaeaff"/>
+      <stop offset=".48" stop-color="#b8a2ff"/>
+      <stop offset="1" stop-color="#7051ff"/>
+    </linearGradient>
+    <linearGradient id="surface" x2=".65" y2="1">
+      <stop stop-color="#9c91ff"/>
+      <stop offset=".6" stop-color="#6541cc"/>
+      <stop offset="1" stop-color="#2f2272"/>
+    </linearGradient>
+    <pattern id="mesh" patternUnits="userSpaceOnUse" width="6" height="5" patternTransform="skewX(-38.66)" y="2">
+      <path d="M.2 5V.2H6" stroke="#e4dfff" stroke-width=".58"/>
+    </pattern>
+    <path id="bolt" d="M0-48H48L12-8H48L-40 52-12 12H-48Z"/>
+    <path id="depth" d="M48-48 12-8M48-8-40 52M-12 12H-48"/>
+  </defs>
+  <g fill="url(#glow)">
+    <ellipse cx="200" cy="75" rx="190" ry="76" mask="url(#lattice)"/>
+    <ellipse cx="200" cy="75" rx="105" ry="73" opacity=".58"/>
+    <ellipse cx="200" cy="129" rx="70" ry="13" opacity=".55"/>
+  </g>
+  <g stroke="#b8a2ff" stroke-width=".8">
+    <path d="M80 96 320 54M136 134 253 6" stroke-dasharray="3 5" opacity=".36"/>
+    <path d="M84 35h8m-4-4v8m220 76h8m-4-4v8M308 35h8m-4-4v8M84 115h8m-4-4v8" opacity=".55"/>
+  </g>
+  <g transform="translate(196 70) skewY(-10)">
+    <path d="M-106-22H-38M-76-39H-50M35 21H105M60 4H86" stroke="#8665ff" opacity=".56"/>
+    <path d="M48-48l8 10-36 40-8-10ZM48-8l8 10-88 60-8-10ZM-12 12l8 10H-40l-8-10Z"
+          fill="#231858" stroke="#7952fc"/>
+    <g stroke="#9676ff" stroke-width=".55">
+      <use href="#depth" x="2" y="2.5"/>
+      <use href="#depth" x="4" y="5"/>
+      <use href="#depth" x="6" y="7.5"/>
+    </g>
+    <use href="#bolt" fill="url(#surface)" stroke="url(#rim)" stroke-width="1.5"/>
+    <use href="#bolt" fill="url(#mesh)"/>
+    <path d="M-48 12 0-48H48M-12 12-40 52" stroke="#e4e6ff" stroke-width="1.1"/>
+    <g fill="#f3edff">
+      <circle cy="-48" r="1.8"/>
+      <circle cx="48" cy="-8" r="1.6"/>
+      <circle cx="-40" cy="52" r="1.5"/>
+    </g>
+  </g>
+</svg>

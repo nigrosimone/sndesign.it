@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 150" fill="none" stroke-linejoin="round">
+  <defs>
+    <pattern id="grid" width="32" height="16" x="8" y="11" patternUnits="userSpaceOnUse">
+      <path d="M0 0 32 16M0 16 32 0" stroke="white" stroke-width=".6"/>
+    </pattern>
+    <mask id="lattice"><path fill="url(#grid)" d="M0 0H400V150H0Z"/></mask>
+    <radialGradient id="glow">
+      <stop stop-color="#00dcf6" stop-opacity=".36"/>
+      <stop offset="1" stop-color="#00dcf6" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="rim" x2=".84" y2="1">
+      <stop stop-color="#cbfffb"/>
+      <stop offset=".48" stop-color="#3cfcf4"/>
+      <stop offset="1" stop-color="#1098ff"/>
+    </linearGradient>
+    <linearGradient id="surface" x2=".65" y2="1">
+      <stop stop-color="#19bcc2"/>
+      <stop offset=".6" stop-color="#04728f"/>
+      <stop offset="1" stop-color="#13355b"/>
+    </linearGradient>
+    <pattern id="mesh" patternUnits="userSpaceOnUse" width="8" height="8">
+      <path d="M0 0 8 8M0 8 8 0" stroke="#7cf9ff" stroke-width=".58"/>
+    </pattern>
+    <path id="brackets" d="M-80 0-44-36-32-24-56 0-32 24-44 36ZM80 0 44-36 32-24 56 0 32 24 44 36Z"/>
+    <path id="depth" d="M-80 0-44 36-32 24M-32-24-56 0M80 0 44 36 32 24M32-24 56 0M28-50-12 50H-28"/>
+  </defs>
+  <g fill="url(#glow)">
+    <ellipse cx="200" cy="75" rx="190" ry="76" mask="url(#lattice)"/>
+    <ellipse cx="200" cy="75" rx="105" ry="73" opacity=".58"/>
+    <ellipse cx="200" cy="129" rx="70" ry="13" opacity=".55"/>
+  </g>
+  <g stroke="#3cfcf4" stroke-width=".8">
+    <path d="M64 99 336 51M200 6V144" stroke-dasharray="3 5" opacity=".34"/>
+    <path d="M84 35h8m-4-4v8m220 76h8m-4-4v8M308 35h8m-4-4v8M84 115h8m-4-4v8" opacity=".55"/>
+  </g>
+  <g transform="translate(198 70) skewY(-10) skewX(-5)">
+    <path d="M-80 0-44 36-32 24l4 10-12 12-36-36ZM-32-24-56 0l4 10 24-24ZM80 0 44 36 32 24l4 10 12 12 36-36ZM32-24 56 0l4 10-24-24ZM28-50-12 50H-28l4 10H-8L32-40Z"
+          fill="#0b3152" stroke="#108dbb"/>
+    <g stroke="#16d7ff" stroke-width=".55" opacity=".65">
+      <use href="#depth" x="1" y="2.5"/>
+      <use href="#depth" x="2" y="5"/>
+      <use href="#depth" x="3" y="7.5"/>
+      <path d="M-44 36l4 10M44 36l4 10M-12 50l4 10"/>
+    </g>
+    <use href="#brackets" fill="url(#surface)" stroke="url(#rim)" stroke-width="1.4"/>
+    <use href="#brackets" fill="url(#mesh)"/>
+    <g transform="skewX(-21.8)">
+      <path d="M-8-50H8V50H-8Z" fill="url(#surface)" stroke="url(#rim)" stroke-width="1.4"/>
+      <path d="M-4-50V50M0-50V50M4-50V50M-8-45H8m0 5H-8m0 5H8m0 5H-8m0 5H8m0 5H-8m0 5H8m0 5H-8m0 5H8m0 5H-8m0 5H8m0 5H-8m0 5H8m0 5H-8m0 5H8m0 5H-8m0 5H8m0 5H-8m0 5H8"
+            stroke="#8affff" stroke-width=".55"/>
+    </g>
+    <g fill="#e1ffff">
+      <circle cx="-80" r="1.7"/>
+      <circle cx="12" cy="-50" r="1.6"/>
+      <circle cx="56" r="1.4"/>
+    </g>
+  </g>
+</svg>

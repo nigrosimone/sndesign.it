@@ -4,35 +4,65 @@
   aria-labelledby="projects-title"
   *transloco="let t"
 >
-  <h2 id="projects-title" class="section-title" appReveal>
-    <span class="section-idx font-mono" aria-hidden="true">02.</span>
-    <span class="sr-only">{{ t('projects.title') }}</span>
-    <span appScramble aria-hidden="true">{{ t('projects.title') }}</span>
-  </h2>
+  <div class="section-heading" appReveal>
+    <h2 id="projects-title" class="section-title">
+      <span class="section-idx font-mono" aria-hidden="true">02.</span>
+      <span class="sr-only">{{ t('projects.title') }}</span>
+      <span appScramble aria-hidden="true">{{ t('projects.title') }}</span>
+    </h2>
+    <a
+      class="external-link"
+      href="https://github.com/nigrosimone?tab=repositories"
+      target="_blank"
+      rel="noopener"
+    >
+      {{ t('projects.all') }}
+    </a>
+  </div>
   <p class="section-sub" appReveal>
     {{ t('projects.sub', { count: packagesCount, downloads: downloadsFmt() }) }}
   </p>
 
   <ul class="cards" role="list">
     @for (p of projects(); track p.name; let i = $index) {
-      <li>
+      <li [class.featured]="p.cover">
         <article class="card" appPointerFx [appReveal]="(i % 3) * 80">
-          <header class="card-meta font-mono">
-            <span class="card-lang" [attr.data-language]="p.language">{{ p.language }}</span>
-            <span class="card-stat">
-              <span aria-hidden="true">★</span> {{ p.stars
-              }}<span class="sr-only"> {{ t('projects.starsSr') }}</span>
-            </span>
-            @if (p.downloadsFmt) {
+          @if (p.cover) {
+            <img
+              class="card-cover"
+              [src]="p.cover"
+              width="400"
+              height="150"
+              loading="lazy"
+              decoding="async"
+              alt=""
+            />
+          }
+          <header class="card-header">
+            <h3 class="card-title">
+              <a [href]="p.repoUrl" target="_blank" rel="noopener">{{ p.name }}</a>
+            </h3>
+            <div class="card-meta font-mono">
+              <span class="card-lang" [attr.data-language]="p.language">{{ p.language }}</span>
               <span class="card-stat">
-                <span aria-hidden="true">↓</span> {{ p.downloadsFmt }}{{ t('projects.perMonth')
-                }}<span class="sr-only"> {{ t('projects.downloadsSr') }}</span>
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    d="m12 2.5 3 6.2 6.8 1-4.9 4.7 1.2 6.8-6.1-3.3-6.1 3.3 1.2-6.8-4.9-4.7 6.8-1Z"
+                  />
+                </svg>
+                {{ p.stars }}<span class="sr-only"> {{ t('projects.starsSr') }}</span>
               </span>
-            }
+              @if (p.downloadsFmt) {
+                <span class="card-stat">
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4" />
+                  </svg>
+                  {{ p.downloadsFmt }}{{ t('projects.perMonth')
+                  }}<span class="sr-only"> {{ t('projects.downloadsSr') }}</span>
+                </span>
+              }
+            </div>
           </header>
-          <h3 class="card-title">
-            <a [href]="p.repoUrl" target="_blank" rel="noopener">{{ p.name }}</a>
-          </h3>
           <p class="card-desc">{{ p.hasDescKey ? t('projects.desc.' + p.name) : p.description }}</p>
           <footer class="card-links">
             @if (p.siteUrl) {
@@ -80,15 +110,4 @@
       </li>
     }
   </ul>
-
-  <p class="section-cta font-mono" appReveal>
-    <a
-      class="external-link"
-      href="https://github.com/nigrosimone?tab=repositories"
-      target="_blank"
-      rel="noopener"
-    >
-      {{ t('projects.all') }}
-    </a>
-  </p>
 </section>

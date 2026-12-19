@@ -9,13 +9,17 @@
     <span class="sr-only">{{ t('contact.title') }}</span>
     <span appScramble aria-hidden="true">{{ t('contact.title') }}</span>
   </h2>
-  <p class="contact-text" appReveal>
-    {{ t('contact.text1') }}<br />
-    {{ t('contact.text2') }}
-  </p>
-  <p appReveal>
-    <a class="btn btn-lg font-mono" [href]="'mailto:' + profile.email">{{ profile.email }}</a>
-  </p>
+  <div class="contact-invite" appReveal>
+    <p class="contact-text">{{ t('contact.text1') }}</p>
+    <p>{{ t('contact.text2') }}</p>
+    <a class="btn btn-lg" [href]="'mailto:' + profile.email">
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+        <rect x="2" y="4.5" width="20" height="15" rx="2.5" />
+        <path d="m3 6 9 7 9-7" />
+      </svg>
+      {{ profile.email }}
+    </a>
+  </div>
   <ul class="link-row" role="list" appReveal>
     @for (s of socials; track s.label) {
       <li>
