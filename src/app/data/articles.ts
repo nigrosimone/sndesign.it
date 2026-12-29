@@ -1,8 +1,16 @@
-// Articoli pubblicati su https://dev.to/nigrosimone (API pubblica dev.to, 24/12/2026).
+// Articoli pubblicati su https://dev.to/nigrosimone (API pubblica dev.to, 29/12/2026).
 // Per aggiornarli: npm run update-data (rigenera questo file).
 import type { Article } from './types';
 
 export const ARTICLES: readonly Article[] = [
+  {
+    title: 'NestJS on uWebSockets.js: change one line in main.ts and keep your Express middleware',
+    url: 'https://dev.to/nigrosimone/nestjs-on-uwebsocketsjs-change-one-line-in-maints-and-keep-your-express-middleware-4bpk',
+    date: '2026-12-25',
+    readingMinutes: 3,
+    tags: ['nestjs', 'node', 'express', 'performance'],
+    reactions: 0,
+  },
   {
     title: '@ngneat/cashew is abandoned: migrate to ng-http-caching by changing one import',
     url: 'https://dev.to/nigrosimone/ngneatcashew-is-abandoned-migrate-to-ng-http-caching-by-changing-one-import-2ijo',
@@ -20,7 +28,7 @@ export const ARTICLES: readonly Article[] = [
     reactions: 3,
   },
   {
-    title: 'Fulmine.js: the drop-in Express 5 replacement, up to 20x faster by changing one line',
+    title: 'Fulmine.js: the drop-in Express 5 replacement, up to 33x Express on HttpArena',
     url: 'https://dev.to/nigrosimone/fulminejs-a-faster-drop-in-express-5-replacement-on-uwebsocketsjs-3bnn',
     date: '2026-08-17',
     readingMinutes: 4,
