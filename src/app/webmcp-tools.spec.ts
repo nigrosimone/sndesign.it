@@ -8,4 +8,8 @@ describe('ARD manifest', () => {
     expect(entry.capabilities).toEqual(names);
     expect(entry.data.tools).toEqual(names);
   });
+
+  it('declares the AI Catalog format version', () => {
+    expect(ard.specVersion).toBe('0.9');
+  });
 });
