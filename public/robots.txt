@@ -1,4 +1,7 @@
 User-agent: *
 Allow: /
+# Old versions of the site, kept online as an archive
+Disallow: /v2/
+Disallow: /v3/
 
 Sitemap: https://www.sndesign.it/sitemap.xml
