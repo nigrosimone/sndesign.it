@@ -524,6 +524,16 @@ ul.hero-socials {
   opacity: 0.8;
 }
 
+/* The image stays the grid item, picture only picks the file. */
+.hero-art picture {
+  display: contents;
+}
+
+/* Browsers do not hide source: it would be a second grid row. */
+.hero-art source {
+  display: none;
+}
+
 .trefoil {
   position: relative;
   width: 91%;

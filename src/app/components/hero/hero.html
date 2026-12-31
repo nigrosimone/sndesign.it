@@ -80,16 +80,26 @@
           <circle cx="56" cy="352" r="2" />
         </g>
       </svg>
-      <img
-        class="trefoil"
-        src="trefoil.webp"
-        width="990"
-        height="990"
-        alt=""
-        fetchpriority="high"
-        draggable="false"
-        appPointerFx
-      />
+      <picture>
+        <!-- Phones stop at 720px: at 3x density they would download the full size image. -->
+        <source
+          media="(max-width: 760px)"
+          srcset="trefoil-560.webp 560w, trefoil-720.webp 720w"
+          sizes="min(76vw, 320px)"
+        />
+        <img
+          class="trefoil"
+          src="trefoil.webp"
+          srcset="trefoil-560.webp 560w, trefoil-720.webp 720w, trefoil.webp 990w"
+          sizes="min(40vw, 500px)"
+          width="990"
+          height="990"
+          alt=""
+          fetchpriority="high"
+          draggable="false"
+          appPointerFx
+        />
+      </picture>
     </div>
   </div>
 

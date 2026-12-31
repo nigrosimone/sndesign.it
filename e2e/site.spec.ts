@@ -86,6 +86,18 @@ test('language switch goes to the English version', async ({ page }) => {
   await expect(page).toHaveURL(/\/en\/?(#|$)/);
 });
 
+test('hero image is never the full size one on phones', async ({ browser }) => {
+  const context = await browser.newContext({
+    viewport: { width: 390, height: 844 },
+    deviceScaleFactor: 3,
+  });
+  const page = await context.newPage();
+  await page.goto('http://127.0.0.1:4321/');
+  const src = await page.locator('.trefoil').evaluate((img: HTMLImageElement) => img.currentSrc);
+  expect(src).toMatch(/\/trefoil-720\.webp$/);
+  await context.close();
+});
+
 test('agentic and SEO files are served', async ({ request }) => {
   for (const file of [
     'robots.txt',
